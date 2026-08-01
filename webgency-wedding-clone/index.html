@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<!-- 
+  ======================================================
+  WEBENCY WEDDING INVITATION CLONE - BIREBIR TASARIM
+  ======================================================
+  Bu dosya, Tilda'nın "Alexa & Richard" mobil düğün davetiyesi şablonunun 
+  tüm yerleşim, bileşen hiyerarşisi ve animasyon mantığını birebir klonlar.
+  
+  Farklılaştırılan Kısımlar:
+    1. Renkler: Lüks Bordo (#4a0e17) ve Şampanya Altını (#ebd7b2)
+    2. İsimler: Selin & Can
+    3. Metinler: Türkçe ve Sahil Düğünü konseptine uygun olarak güncellenmiştir.
+    4. Görseller: Yüksek kaliteli sahil düğünü görselleriyle yenilenmiştir.
+-->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selin & Can | Düğün Davetiyesi</title>
+
+    <!-- Google Fonts: Cinzel & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Alex+Brush&family=Imperial+Script&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome İkon Seti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stil Dosyası Bağlantısı -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CSS CHECKBOX HACK GİRİŞ BARAJI -->
+    <input type="checkbox" id="invitation-opener" class="opener_checkbox">
+
+    <!-- 1. ZARF AÇILIŞ PRELOADER EKRANI (Lüks 3D Kapaklı Zarf) -->
+    <div class="envelope_wrapper">
+        <div class="envelope_container_3d">
+            <!-- CSS ile oluşturulan Zarf Kapakları -->
+            <div class="envelope_flap top_flap"></div>
+            <div class="envelope_flap bottom_flap"></div>
+            <div class="envelope_flap left_flap"></div>
+            <div class="envelope_flap right_flap"></div>
+            
+            <!-- SADECE MÜHÜR TIKLANABİLİR: Ortadaki Kalpli Mühür -->
+            <label for="invitation-opener" class="wax_seal_btn" title="Davetiyeyi Aç">
+                <div class="wax_seal">
+                    <div class="seal_inner">
+                        <span class="seal_monogram">S & C</span>
+                        <i class="fa-solid fa-heart seal_heart"></i>
+                    </div>
+                    <div class="pulse_effect"></div>
+                </div>
+            </label>
+
+            <!-- Tıklama Yönlendirme Metni -->
+            <div class="helper_text">Açmak için Mühre Tıklayın</div>
+        </div>
+    </div>
+
+    <!-- MÜZİK OYNATICI (Background Music Player) -->
+    <div style="display:none">
+        <audio id="bg-audio" loop muted>
+            <source src="https://archive.org/download/CanonInD_261/CanoninD.mp3" type="audio/mp3">
+        </audio>
+    </div>
+    <div id="audio-control" class="audio_btn">
+        <i class="fa-solid fa-music music_icon rotate_music"></i>
+    </div>
+
+    <!-- ANA İÇERİK KAPSAYICISI (Main Invitation Container) -->
+    <main class="main_container">
+        <!-- Parallax Arka Plan Katmanı -->
+        <div class="parallax_bg">
+            <!-- Sahil düğün konseptine uygun lüks arka plan görseli -->
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Sahil Düğünü Arka Planı" class="bg_img">
+            <div class="bg_overlay"></div>
+            
+            <!-- Canlı ve Romantik Işık & Parlaklık Animasyon Katmanı -->
+            <div class="animated_bg_layer">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+
+        <!-- BÖLÜM 1: HERO ALANI (Karşılama Sayfası) -->
+        <section class="hero_section">
+            <div class="hero_card">
+                <div class="hero_monogram">S & C</div>
+                <h1 class="hero_title_names">Selin & Can</h1>
+                
+                <div class="floral_divider">
+                    <span class="divider_line"></span>
+                    <i class="fa-solid fa-leaf divider_icon"></i>
+                    <i class="fa-solid fa-heart divider_heart_icon"></i>
+                    <i class="fa-solid fa-leaf divider_icon flipped"></i>
+                    <span class="divider_line"></span>
+                </div>
+
+                <p class="hero_invitation_text">
+                    Evliliğe ilk adımı atacağımız bu mutlu günümüzde, sizleri de aramızda görerek heyecanımızı paylaşmaktan mutluluk duyacağız.
+                </p>
+                <p class="hero_sub_tagline">DÜĞÜN DAVETİYESİ</p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2: KAZI KAZAN TARİH ALANI -->
+        <section class="scratch_section">
+            <h2 class="section_title">Düğün Tarihimiz</h2>
+            <p class="section_subtitle">Tarihi görmek için kutucukları kazıyın</p>
+            
+            <div class="scratch_container">
+                <div class="scratch_box">
+                    <div class="scratch_content">
+                        <span class="scratch_number">10</span>
+                        <span class="scratch_label">GÜN</span>
+                    </div>
+                    <canvas class="scratch_canvas" id="canvas-day"></canvas>
+                </div>
+
+                <div class="scratch_box">
+                    <div class="scratch_content">
+                        <span class="scratch_text_val">Ekim</span>
+                        <span class="scratch_label">AY</span>
+                    </div>
+                    <canvas class="scratch_canvas" id="canvas-month"></canvas>
+                </div>
+
+                <div class="scratch_box">
+                    <div class="scratch_content">
+                        <span class="scratch_number">2026</span>
+                        <span class="scratch_label">YIL</span>
+                    </div>
+                    <canvas class="scratch_canvas" id="canvas-year"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3: PARALLAX ZARFTAN ÇIKAN NOT VE KONFETİ EFEKTİ -->
+        <section class="scroll_invitation_section" id="scroll-section">
+            <div class="scroll_envelope_container">
+                <!-- Zarfın Arka Paneli -->
+                <div class="scroll_envelope_back"></div>
+
+              <!-- Zarfın içinden çıkacak mektup kartı -->
+            <div class="scroll_letter" id="scroll-letter-card">
+            <!-- Sağ üst köşedeki atan kalp ikonu -->
+    <i class="fa-solid fa-heart letter_floating_heart"></i>
+    
+    <div class="letter_inner_content">
+        <h3 class="letter_title">Sevgili Ailemiz ve Dostlarımız,</h3>
+        <p class="letter_body_text">
+            Hayatımızın en güzel sayfasına başlarken, yüreğimizdeki sevgiyi ve bu eşsiz mutluluğu sizlerle beraber kutlamak istiyoruz. Birlikte kuracağımız geleceğin ilk gününde imzamızı atarken yanımızda olun.
+        </p>
+    </div>
+</div>
+
+                <!-- Zarfın Ön Kaplama Cebini Temsil Eden Panel -->
+                <div class="scroll_envelope_front"></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4: DÜĞÜN PROGRAM AKIŞI VE DİNAMİK BULUTLAR (Timeline Section) -->
+        <section class="events_timeline_section" id="timeline-section">
+        <!-- Zaman çizelgesi arka plan perdeleri (Scroll ile kayar) -->
+        <div class="parallax_curtain curtain_left" id="t-curtain-l"></div>
+        <div class="parallax_curtain curtain_right" id="t-curtain-r"></div>
+
+            <h2 class="section_title timeline_cursive_title">Düğün Programı</h2>
+            <div class="timeline_divider"></div>
+            
+            <div class="timeline_container">
+                <div class="timeline_item">
+                    <div class="timeline_time">16:30</div>
+                    <div class="timeline_content">
+                        <p class="event_desc">Kapı Açılışı / Opening of the doors</p>
+                    </div>
+                </div>
+
+                <div class="timeline_item">
+                    <div class="timeline_time">17:00</div>
+                    <div class="timeline_content">
+                        <p class="event_desc">Nikah Merasimi / Ceremony</p>
+                    </div>
+                </div>
+
+                <div class="timeline_item">
+                    <div class="timeline_time">18:00</div>
+                    <div class="timeline_content">
+                        <p class="event_desc">Kokteyl & Dans / Cocktail & dancing time</p>
+                    </div>
+                </div>
+
+                <div class="timeline_item">
+                    <div class="timeline_time">20:00</div>
+                    <div class="timeline_content">
+                        <p class="event_desc">Akşam Yemeği / Dinner</p>
+                    </div>
+                </div>
+
+                <div class="timeline_item">
+                    <div class="timeline_time">21:00</div>
+                    <div class="timeline_content">
+                        <p class="event_desc">Parti & Açık Bar / Party & Open Bar</p>
+                    </div>
+                </div>
+
+                <div class="timeline_item">
+                    <div class="timeline_time">23:00</div>
+                    <div class="timeline_content">
+                        <p class="event_desc">Kutlamanın Sonu / End of the celebration</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5: DÜĞÜN MEKANI VE ULAŞIM (Venue Details) -->
+        <section class="venue_section">
+            <h2 class="section_title">Düğün Mekanı</h2>
+            <div class="venue_card">
+                <!-- Düğün Mekanına Ait Çoklu Görseller -->
+                <div class="venue_images_grid">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80" alt="Mekan Görseli 1" class="venue_grid_img">
+                    <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=600&q=80" alt="Mekan Görseli 2" class="venue_grid_img">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Mekan Görseli 3" class="venue_grid_img">
+                </div>
+                <div class="venue_info">
+                    <h3 class="venue_name">Sunset Villa Beach Resort</h3>
+                    <p class="venue_address">Falezler mevkii, Sahil yolu No: 12, Antalya / Türkiye</p>
+                    <a href="https://maps.google.com" target="_blank" class="venue_map_btn">
+                        <i class="fa-solid fa-map-location-dot"></i> Yol Tarifi Al
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6: KIYAFET KODU VE TEMA RENKLERİ (Dress Code) -->
+        <section class="dress_code_section">
+            <h2 class="section_title">Kıyafet Kodu</h2>
+            <p class="dress_code_subtitle">Düğünümüzün konsept renklerine uyum sağlamanız bizi mutlu edecektir.</p>
+            
+            <div class="color_palette">
+                <div class="color_bubble" style="background-color: #f5b5c5;" data-color="Pembe"></div>
+                <div class="color_bubble" style="background-color: #fef189;" data-color="Sarı"></div>
+                <div class="color_bubble" style="background-color: #a9cbf5;" data-color="Açık Mavi"></div>
+                <div class="color_bubble" style="background-color: #e3dac9;" data-color="Keten/Bej"></div>
+                <div class="color_bubble" style="background-color: #ffffff;" data-color="Beyaz"></div>
+            </div>
+
+            <div class="dress_card">
+                <div class="dress_images_grid">
+                    <img src="images/dress_1.jpg" alt="Kıyafet Örneği 1" class="dress_grid_img">
+                    <img src="images/dress_2.jpg" alt="Kıyafet Örneği 2" class="dress_grid_img">
+                    <img src="images/dress_3.jpg" alt="Kıyafet Örneği 3" class="dress_grid_img">
+                    <img src="images/dress_4.jpg" alt="Kıyafet Örneği 4" class="dress_grid_img">
+                    <img src="images/dress_5.jpg" alt="Kıyafet Örneği 5" class="dress_grid_img">
+                </div>
+                <div class="dress_code_details">
+                    <div class="dress_gender">
+                        <strong>Hanımefendiler:</strong> Pastel tonlarda şık yazlık elbiseler, kumsal uyumlu sandalet veya ayakkabılar.
+                    </div>
+                    <div class="dress_gender">
+                        <strong>Beyefendiler:</strong> Keten gömlekler, klasik veya krem tonlarında şık takımlar.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 7: RESİM GALERİSİ SLIDER (Story Carousel) -->
+        <section class="gallery_section">
+            <h2 class="section_title">Aşkımızın Hikayesi</h2>
+            <p class="section_subtitle" style="margin-bottom: 25px;">Bir kumsal gün batımında başlayan ve ömür boyu sürecek olan tatlı hikayemizden küçük kareler...</p>
+            
+            <div class="gallery_slider_container">
+                <div class="gallery_wrapper" id="gallery-track">
+                    <div class="gallery_slide"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Galeri Resim 1" class="gallery_img"></div>
+                    <div class="gallery_slide"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80" alt="Galeri Resim 2" class="gallery_img"></div>
+                    <div class="gallery_slide"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Galeri Resim 3" class="gallery_img"></div>
+                    <div class="gallery_slide"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80" alt="Galeri Resim 4" class="gallery_img"></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 8: KATILIM BİLDİRİMİ RSVP -->
+        <section class="rsvp_section">
+            <div class="rsvp_card">
+                <h2 class="rsvp_title">Katılım Durumu</h2>
+                <p class="rsvp_desc">Lütfen katılım durumunuzu en geç 30 Eylül tarihine kadar bize bildirin.</p>
+                <button class="rsvp_trigger_btn" id="open-rsvp-modal">Lütfen RSVP Yapın</button>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 9: KAPANIŞ EKRANI -->
+        <section class="footer_section">
+            <div class="footer_content">
+                <h2 class="footer_title">Orada Görüşmek Üzere!</h2>
+                <p class="footer_names">Selin & Can</p>
+                <div class="footer_couple_img_wrapper">
+                    <img src="images/couple_bottom.jpg" alt="Selin & Can" class="footer_couple_img">
+                </div>
+                <div class="footer_logo"><i class="fa-solid fa-ring"></i></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RSVP MODAL POPUP (Katılım Formu Modal Penceresi) -->
+    <div class="modal_overlay" id="rsvp-modal">
+        <div class="modal_container">
+            <button class="modal_close_btn" id="close-rsvp-modal"><i class="fa-solid fa-xmark"></i></button>
+            
+            <h3 class="modal_title">Lütfen Katılımınızı Bildirin</h3>
+            <p class="modal_subtitle">Detayları eksiksiz doldurmanızı rica ederiz.</p>
+            
+            <form class="rsvp_form" id="rsvp-form" onsubmit="event.preventDefault(); alert('Katılım durumunuz başarıyla kaydedildi! Teşekkür ederiz.'); document.getElementById('rsvp-modal').classList.remove('active_modal');">
+                <div class="form_group">
+                    <label for="guest-name">Adınız Soyadınız</label>
+                    <input type="text" id="guest-name" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+
+                <div class="form_group">
+                    <label>Düğüne Katılabilecek misiniz?</label>
+                    <div class="radio_group">
+                        <label class="radio_label">
+                            <input type="radio" name="attendance" value="yes" checked> Evet, geleceğim.
+                        </label>
+                        <label class="radio_label">
+                            <input type="radio" name="attendance" value="no"> Hayır, gelemeyeceğim.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form_group">
+                    <label for="guest-note">Varsa Ek Notunuz (Diyet, alerji vb.)</label>
+                    <textarea id="guest-note" rows="3" placeholder="Yazmak istediğiniz ek notlar..."></textarea>
+                </div>
+
+                <button type="submit" class="form_submit_btn">Durumu Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         JAVASCRIPT PROGRAM KODLARI
+         Bu bölüm sayfadaki tüm interaktif özellikleri yönetir:
+         1. Kazı Kazan kartları (Canvas API)
+         2. Müzik kontrolü
+         3. RSVP modal pencere açma/kapama
+         4. Konfeti patlama animasyonu (Canvas API)
+         5. Scroll (kaydırma) ile parallax efektler (zarftan not + bulut hareketleri)
+         6. Fare ile sürükle-kaydır (drag-to-scroll) mekanizması
+    ====================================================================== -->
+    <script>
+        /*
+         * setupScratchCard(canvasId, textOnCover)
+         * ========================================
+         * Bu fonksiyon bir Canvas HTML elementini "kazı kazan" kartına dönüştürür.
+         * Nasıl Çalışır:
+         *   1. Canvas üzerine altın renkli bir örtü çizilir (drawCover)
+         *   2. Kullanıcı fare/parmak ile üzerini kazıdıkça pikseller silinir (scratch)
+         *   3. Canvas API'nin globalCompositeOperation = 'destination-out' özelliği
+         *      kullanılarak kazınan bölge şeffaf yapılır, altındaki tarih bilgisi görünür
+         *   4. %40'dan fazla kazınırsa tüm örtü otomatik olarak kaybolur (revealDate)
+         *
+         * Parametreler:
+         *   canvasId   - Canvas elementinin HTML id değeri (örn: 'canvas-day')
+         *   textOnCover - Örtünün üzerine yazılan metin (örn: 'KAZI')
+         */
+        function setupScratchCard(canvasId, textOnCover) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let isDrawing = false;
+            let isCompleted = false;
+
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                drawCover();
+            }
+
+            /* drawCover(): Canvas üzerine altın renkli arka plan ve çapraz çizgili
+             * desen çizer. Ortasına "KAZI" yazısını yerleştirir. */
+            function drawCover() {
+                ctx.fillStyle = '#ebd7b2'; // Altın/şampanya arka plan rengi
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = 'rgba(74, 14, 23, 0.08)';
+                ctx.lineWidth = 1.5;
+                for (let i = 0; i < canvas.width; i += 15) {
+                    ctx.beginPath();
+                    ctx.moveTo(i, 0);
+                    ctx.lineTo(i + 15, canvas.height);
+                    ctx.stroke();
+                }
+                ctx.fillStyle = '#4a0e17';
+                ctx.font = 'bold 12px "Montserrat", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(textOnCover, canvas.width / 2, canvas.height / 2);
+            }
+
+            function getCoordinates(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+
+            /* scratch(x, y): Verilen koordinatta daire şeklinde kazıma yapar.
+             * globalCompositeOperation = 'destination-out' ayarı sayesinde
+             * çizilen daire alanındaki pikseller silinerek altındaki içerik görünür. */
+            function scratch(x, y) {
+                if (isCompleted) return;
+                ctx.globalCompositeOperation = 'destination-out'; // Kazıma modu: çizilen alanı sil
+                ctx.beginPath();
+                ctx.arc(x, y, 22, 0, Math.PI * 2);
+                ctx.fill();
+                checkProgress();
+            }
+
+            /* checkProgress(): Kazınan alanın yüzdesini hesaplar.
+             * Her kazıma işleminde çağrılır ama performans için %80 ihtimalle atlanır.
+             * Toplam piksellerin %40'ından fazlası kazınmışsa revealDate() çağrılır. */
+            function checkProgress() {
+                if (Math.random() > 0.2) return; // Performans optimizasyonu: her seferinde kontrol etme
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const pixels = imgData.data;
+                let clearedPixels = 0;
+                for (let i = 3; i < pixels.length; i += 16) {
+                    if (pixels[i] === 0) clearedPixels++;
+                }
+                const totalPixels = pixels.length / 16;
+                const percentCleared = (clearedPixels / totalPixels) * 100;
+                if (percentCleared > 40) {
+                    revealDate();
+                }
+            }
+
+            /* revealDate(): Kazıma tamamlandığında çağrılır.
+             * Canvas'ı 0.6 saniyelik geçiş animasyonuyla şeffaflaştırıp gizler. */
+            function revealDate() {
+                isCompleted = true;
+                canvas.style.transition = 'opacity 0.6s ease-out';
+                canvas.style.opacity = '0';
+                setTimeout(() => { canvas.style.display = 'none'; }, 600);
+            }
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const coords = getCoordinates(e);
+                scratch(coords.x, coords.y);
+            });
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                const coords = getCoordinates(e);
+                scratch(coords.x, coords.y);
+            });
+            window.addEventListener('mouseup', () => { isDrawing = false; });
+            canvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                const coords = getCoordinates(e);
+                scratch(coords.x, coords.y);
+            }, { passive: true });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                const coords = getCoordinates(e);
+                scratch(coords.x, coords.y);
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => { isDrawing = false; });
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        /*
+         * DOMContentLoaded Event Listener
+         * ================================
+         * Sayfa DOM ağacı tamamen yüklendikten sonra çalışır.
+         * Tüm etkileşimli bileşenleri başlatır:
+         *   - 3 adet kazı kazan kartını kuruluma alır
+         *   - Müzik çalma/durdurma kontrolünü bağlar
+         *   - RSVP modal açma/kapama butonlarını dinlemeye başlar
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // 3 adet kazı kazan kartını başlat (Gün, Ay, Yıl)
+            setupScratchCard('canvas-day', 'KAZI');
+            setupScratchCard('canvas-month', 'KAZI');
+            setupScratchCard('canvas-year', 'KAZI');
+
+            /* Müzik Başlatma Olayı:
+             * Zarf mühre tıklanıp checkbox işaretlendiğinde müzik başlar.
+             * audio.muted = false ile sessiz modu kapatılır ve play() ile çalınır.
+             * catch() ile tarayıcı otomatik oynatma engelini yakalar. */
+            const openCheckbox = document.getElementById('invitation-opener');
+            const audio = document.getElementById('bg-audio');
+            const audioControl = document.getElementById('audio-control');
+
+            openCheckbox.addEventListener('change', () => {
+                if (openCheckbox.checked) {
+                    audio.muted = false;
+                    audio.play().catch(err => console.log('Otomatik oynatma tarayıcı engeline takıldı.'));
+                    audioControl.classList.add('audio_playing');
+                }
+            });
+
+            // Müzik Kontrol Butonu
+            audioControl.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play();
+                    audioControl.classList.add('audio_playing');
+                } else {
+                    audio.pause();
+                    audioControl.classList.remove('audio_playing');
+                }
+            });
+
+            // --- FOTOĞRAF GALERİSİ (Artık mouse sürükleme ile kaydırılıyor) ---
+
+            /* RSVP Modal Kontrolleri:
+             * 'open-rsvp-modal' butonuna tıklanınca modal overlay'e 'active_modal' CSS sınıfı eklenir.
+             * Bu sınıf CSS'te opacity: 1 ve visibility: visible yapar, böylece modal görünür olur.
+             * Kapatma: X butonu veya overlay'in boş alanına tıklanınca sınıf kaldırılır. */
+            const rsvpModal = document.getElementById('rsvp-modal');
+            const openModalBtn = document.getElementById('open-rsvp-modal');
+            const closeModalBtn = document.getElementById('close-rsvp-modal');
+
+            openModalBtn.addEventListener('click', () => {
+                rsvpModal.classList.add('active_modal');
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                rsvpModal.classList.remove('active_modal');
+            });
+
+            rsvpModal.addEventListener('click', (e) => {
+                if (e.target === rsvpModal) {
+                    rsvpModal.classList.remove('active_modal');
+                }
+            });
+        });
+
+        /*
+         * triggerConfetti() - Konfeti Patlama Animasyonu
+         * ================================================
+         * Canvas API ve requestAnimationFrame kullanarak ekranda konfeti efekti oluşturur.
+         *
+         * Nasıl Çalışır:
+         *   1. Geçici bir <canvas> elementi oluşturulup sayfaya eklenir (fixed pozisyon)
+         *   2. 100 adet rastgele renkli parçacık (particle) oluşturulur
+         *   3. Her parçacığa rastgele hız (speedX/speedY), renk ve dönüş açısı verilir
+         *   4. requestAnimationFrame döngüsünde her kare:
+         *      - Parçacıklar hareket eder (x += speedX, y += speedY)
+         *      - Yerçekimi uygulanır (speedY += 0.3)
+         *      - Hava direnci uygulanır (speedX *= 0.98)
+         *      - Opaklık azalır (opacity -= 0.015) -> yavaşça kaybolurlar
+         *   5. Tüm parçacıklar kaybolduğunda canvas DOM'dan kaldırılır
+         *
+         * isConfettiFired: Konfetinin tekrar tekrar patlamasını engelleyen bayrak
+         */
+        let isConfettiFired = false;
+
+        function triggerConfetti() {
+            const canvas = document.createElement('canvas');
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '99999';
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#4a0e17', '#ebd7b2', '#8c7355', '#fce7e7', '#ffffff', '#ffd700'];
+
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height * 0.5, // Ekranda mektubun yükseldiği yer
+                    radius: Math.random() * 4 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: (Math.random() - 0.5) * 16,
+                    speedY: (Math.random() - 0.8) * 18 - 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+
+            function update() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+
+                particles.forEach(p => {
+                    if (p.opacity > 0) {
+                        alive = true;
+                        p.x += p.speedX;
+                        p.y += p.speedY;
+                        p.speedY += 0.3; // yerçekimi
+                        p.speedX *= 0.98; // hava direnci
+                        p.rotation += p.rotationSpeed;
+                        p.opacity -= 0.015;
+
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = p.opacity;
+                        ctx.fillRect(-p.radius, -p.radius * 1.5, p.radius * 2, p.radius * 3);
+                        ctx.restore();
+                    }
+                });
+
+                if (alive) {
+                    requestAnimationFrame(update);
+                } else {
+                    canvas.remove();
+                }
+            }
+
+            update();
+        }
+
+        /*
+         * Scroll (Kaydırma) Tabanlı Parallax Animasyonları
+         * =================================================
+         * window.addEventListener('scroll', ...) ile sayfa kaydırıldığında iki ana efekt çalışır:
+         *
+         * 1. ZARFTAN ÇIKAN MEKTUP: Kullanıcı sayfayı kaydırdıkça mektup zarftan yukarı süzülür.
+         *    - getBoundingClientRect() ile bölümün ekrandaki konumu okunur
+         *    - progress değişkeni 0'dan 1'e kadar hesaplanır (bölüm ne kadar görünür)
+         *    - translateY() ile mektup kartı dikey konumu progress'e göre değiştirilir
+         *    - progress > 0.25 olduğunda konfeti patlama efekti tetiklenir
+         *
+         * 2. BULUT HAREKETLERİ: Düğün programı bölümündeki bulutlar sağa/sola kayar.
+         *    - progress * 3.2 çarpanı ile animasyon hızlandırılır
+         *    - translateX() ile sol bulut sola, sağ bulut sağa 700px kadar kayar
+         */
+        // Scroll animasyonlarını donanım ivmelenmesiyle (requestAnimationFrame) optimize et
+        let isScrolling = false;
+
+        window.addEventListener('scroll', () => {
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    const windowHeight = window.innerHeight; // Tarayıcı pencere yüksekliği
+
+                    // 1. ZARFTAN ÇIKAN MEKTUP VE KONFETİ TETİKLEME
+                    const scrollSection = document.getElementById('scroll-section');
+                    if (scrollSection) {
+                        const rect = scrollSection.getBoundingClientRect(); // Bölümün ekrandaki konumu
+                        if (rect.top < windowHeight && rect.bottom > 0) { // Bölüm ekranda görünüyor mu?
+                            const totalDist = windowHeight + rect.height; // Bölümün toplam geçiş mesafesi
+                            const currentDist = windowHeight - rect.top;  // Şu an ne kadar geçildi
+                            const progress = Math.min(Math.max(currentDist / totalDist, 0), 1); // 0-1 arası normalize
+                            
+                            const letterY = 120 - (progress * 280);
+                            const letterCard = document.getElementById('scroll-letter-card');
+                            if (letterCard) {
+                                letterCard.style.transform = `translateX(-50%) translateY(${letterY}px)`;
+                            }
+
+                            // Mektup zarftan çıktığı anda konfeti patlat
+                            if (progress > 0.25) {
+                                if (!isConfettiFired) {
+                                    triggerConfetti();
+                                    isConfettiFired = true;
+                                }
+                            } else if (progress < 0.15) {
+                                isConfettiFired = false; // tekrar patlaması için sıfırla
+                            }
+                        }
+                    }
+
+                    // 2. DÜĞÜN PROGRAMI (TIMELINE) PERDE HAREKETLERİ
+                    const timelineSection = document.getElementById('timeline-section');
+                    if (timelineSection) {
+                        const tRect = timelineSection.getBoundingClientRect();
+                        
+                        if (tRect.top < windowHeight && tRect.bottom > 0) {
+                            const tTotalDist = windowHeight + tRect.height;
+                            const tCurrentDist = windowHeight - tRect.top;
+                            
+                            const tProgress = Math.min(Math.max((tCurrentDist / tTotalDist) * 2.5, 0), 1);
+                            
+                            const tCurtainL = document.getElementById('t-curtain-l'); // Sol Perde
+                            const tCurtainR = document.getElementById('t-curtain-r'); // Sağ Perde
+                            
+                            const tShift = tProgress * 100; 
+                            
+                            if (tCurtainL) tCurtainL.style.transform = `translateX(-${tShift}%)`;
+                            if (tCurtainR) tCurtainR.style.transform = `translateX(${tShift}%)`;
+                        }
+                    }
+
+                    isScrolling = false;
+                });
+                isScrolling = true;
+            }
+        });
+
+        /*
+         * enableDragScroll(selector) - Fare ile Sürükle-Kaydır Mekanizması
+         * =================================================================
+         * Herhangi bir yatay kaydırılabilir (overflow-x: auto) elemana
+         * mouse ile tıklayıp sürükleyerek kaydırma özelliği ekler.
+         *
+         * Nasıl Çalışır:
+         *   1. mousedown: Farenin başlangıç X konumu ve scrollLeft değeri kaydedilir
+         *   2. mousemove: Farenin yeni konumu ile başlangıç arasındaki fark hesaplanır
+         *      ve scrollLeft güncellenir. * 2.2 çarpanı ile hareket hızlandırılır.
+         *   3. mouseup/mouseleave: Sürükleme sona erer
+         *
+         * Parametre:
+         *   selector - CSS seçici (örn: '.venue_images_grid', '.dress_images_grid')
+         *
+         * 3 farklı galeriye uygulanır: Düğün Mekanı, Kıyafet Kodu, Aşkımızın Hikayesi
+         */
+        function enableDragScroll(selector) {
+            const slider = document.querySelector(selector); // Hedef galeri elementini seç
+            if (!slider) return; // Element bulunamazsa fonksiyondan çık
+            
+            let isDown = false;   // Fare tuşu basılı mı? (sürükleme durumu)
+            let startX;           // Fare basıldığındaki X koordinatı
+            let scrollLeft;       // Fare basıldığındaki kaydırma pozisyonu
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.classList.add('active_drag');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+                slider.style.cursor = 'grabbing';
+            });
+
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+
+            slider.addEventListener('mousemove', (e) => {
+                if(!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2.2; // kaydırma hızı çarpanı
+                slider.scrollLeft = scrollLeft - walk;
+            });
+            
+            // Başlangıç imleci
+            slider.style.cursor = 'grab';
+        }
+
+        // Sayfa yüklendiğinde 3 farklı galeriye sürükle-kaydır özelliğini aktif et
+        document.addEventListener('DOMContentLoaded', () => {
+            enableDragScroll('.venue_images_grid');   // Düğün Mekanı görselleri
+            enableDragScroll('.dress_images_grid');   // Kıyafet Kodu görselleri
+            enableDragScroll('.gallery_wrapper');     // Aşkımızın Hikayesi galeri slaytları
+        });
+    </script>
+</body>
+</html>

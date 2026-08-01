@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!-- 
+  =========================================
+  GRAND OLIVE HOTEL - ODALARIMIZ (odalar.html)
+  =========================================
+  Bu sayfa, otel odalarının detaylı listesini sunar.
+  Ayrı bir alt sayfa (subpage) olarak tasarlanmış olup, CSS Izgara (Grid) 
+  düzeniyle duyarlı (responsive) bir listeleme sunar.
+-->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grand Olive Hotel - Lüks ve konforlu odalarımız" />
+    <title>Odalarımız | Grand Olive Hotel</title>
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Simgeleri ve FontAwesome İkon Seti -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS Stil Dosyası Bağlantısı -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage">
+    <!-- PRELOADER (Sayfa Yüklenme Geçişi - Pure CSS) -->
+    <div id="preloader">
+        <div class="preloader_content">
+            <svg class="logo_svg" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg" style="height: 60px;">
+                <g transform="translate(10, 8)" fill="none" stroke="#ebd7b2" stroke-width="2">
+                    <path d="M 20 10 C 25 5, 35 5, 40 10 C 45 15, 45 25, 40 30 C 35 35, 25 35, 20 30 C 15 25, 15 15, 20 10 Z" stroke="#ebd7b2" stroke-width="1.5" />
+                    <path d="M 20 10 C 15 20, 20 30, 30 30" stroke="#ebd7b2" />
+                    <path d="M 30 10 Q 38 8 36 16 Q 30 14 30 10 Z" fill="#ebd7b2" />
+                    <path d="M 18 18 Q 10 16 12 24 Q 18 22 18 18 Z" fill="#ebd7b2" />
+                    <path d="M 35 22 Q 42 25 40 32 Q 33 29 35 22 Z" fill="#ebd7b2" />
+                    <circle cx="28" cy="20" r="3" fill="#ffffff" />
+                </g>
+                <text x="75" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="20" fill="#ffffff" letter-spacing="2">GRAND OLIVE</text>
+                <text x="75" y="44" font-family="'Montserrat', sans-serif" font-weight="400" font-size="10" fill="#ebd7b2" letter-spacing="5">H O T E L</text>
+            </svg>
+            <div class="loader_circle"></div>
+        </div>
+    </div>
+
+    <div id="page-top"></div>
+
+    <!-- PURE CSS TOGGLE CHECKBOXES (Açılır yan menü kontrolü) -->
+    <input type="checkbox" id="side-menu-toggle" class="side_menu_toggle_checkbox">
+    <input type="checkbox" id="cookie-toggle" class="cookie_toggle_checkbox">
+
+    <!-- SABİT MENÜ ALANI (Header) -->
+    <header class="fixed_header">
+        <div class="top_menu">
+            <div class="container">
+                <div class="top_menu_right">
+                    <div class="styled-select lang-selector">
+                        <select class="lang-select">
+                            <option value="tr" selected>Türkçe</option>
+                            <option value="en">English</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav_container">
+            <div class="container navbar_flex">
+                <!-- Logo alanı -->
+                <a href="index.html" class="logo">
+                    <svg class="logo_svg" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(10, 8)" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M 20 10 C 25 5, 35 5, 40 10 C 45 15, 45 25, 40 30 C 35 35, 25 35, 20 30 C 15 25, 15 15, 20 10 Z" stroke="#ebd7b2" stroke-width="1.5" />
+                            <path d="M 20 10 C 15 20, 20 30, 30 30" stroke="#ebd7b2" />
+                            <path d="M 30 10 Q 38 8 36 16 Q 30 14 30 10 Z" fill="#444e23" />
+                            <path d="M 18 18 Q 10 16 12 24 Q 18 22 18 18 Z" fill="#444e23" />
+                            <path d="M 35 22 Q 42 25 40 32 Q 33 29 35 22 Z" fill="#444e23" />
+                            <circle cx="28" cy="20" r="3" fill="#ebd7b2" />
+                        </g>
+                        <text x="75" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="20" fill="currentColor" letter-spacing="2">GRAND OLIVE</text>
+                        <text x="75" y="44" font-family="'Montserrat', sans-serif" font-weight="400" font-size="10" fill="#ebd7b2" letter-spacing="5">H O T E L</text>
+                    </svg>
+                </a>
+
+                <!-- Navigasyon Linkleri -->
+                <nav id="mainNav" class="main_navigation">
+                    <ul class="nav_list">
+                        <li><a href="index.html" class="nav_link">Ana Sayfa</a></li>
+                        <li class="submenu">
+                            <a href="odalar.html" class="nav_link active">Odalar <i class="bi bi-chevron-down"></i></a>
+                            <ul class="dropdown_menu">
+                                <li><a href="odalar.html">Standart Suit Oda</a></li>
+                                <li><a href="odalar.html">Deluxe Suit Oda</a></li>
+                                <li><a href="odalar.html">Deluxe Corner Suite</a></li>
+                                <li><a href="odalar.html">Deluxe Twin Oda</a></li>
+                                <li><a href="odalar.html">Deluxe Oda</a></li>
+                                <li><a href="odalar.html">Standart Twin Oda</a></li>
+                                <li><a href="odalar.html">Standart Corner</a></li>
+                                <li><a href="odalar.html">Standart FB Oda</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="imkanlar.html" class="nav_link">İmkanlarımız <i class="bi bi-chevron-down"></i></a>
+                            <ul class="dropdown_menu">
+                                <li><a href="imkanlar.html#spa-section">Naias Spa</a></li>
+                                <li><a href="imkanlar.html#meetings-section">Toplantı ve Davetler</a></li>
+                                <li><a href="imkanlar.html#restaurant-section">Restaurant & Bar</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="iletisim.html" class="nav_link">Bize Ulaşın</a></li>
+                        <li><a href="iletisim.html" class="btn_book">Rezerve Edin</a></li>
+                        <li>
+                            <label for="side-menu-toggle" class="hamburger_btn">
+                                <span class="hamburger_box">
+                                    <span class="hamburger_inner"></span>
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- SAĞDAN AÇILAN YAN PANEL MENÜ -->
+    <div id="side_panel" class="panel_menu">
+        <label for="side-menu-toggle" class="panel_overlay"></label>
+        <div class="panel_content">
+            <label for="side-menu-toggle" class="panel_close_btn"><i class="bi bi-x"></i></label>
+            <div class="panel_content_wrapper">
+                <div class="panel_logo">
+                    <svg class="logo_svg" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(10, 8)" fill="none" stroke="#ffffff" stroke-width="2">
+                            <path d="M 20 10 C 25 5, 35 5, 40 10 C 45 15, 45 25, 40 30 C 35 35, 25 35, 20 30 C 15 25, 15 15, 20 10 Z" stroke="#ebd7b2" stroke-width="1.5" />
+                            <path d="M 20 10 C 15 20, 20 30, 30 30" stroke="#ebd7b2" />
+                            <path d="M 30 10 Q 38 8 36 16 Q 30 14 30 10 Z" fill="#ebd7b2" />
+                            <path d="M 18 18 Q 10 16 12 24 Q 18 22 18 18 Z" fill="#ebd7b2" />
+                            <path d="M 35 22 Q 42 25 40 32 Q 33 29 35 22 Z" fill="#ebd7b2" />
+                            <circle cx="28" cy="20" r="3" fill="#ffffff" />
+                        </g>
+                        <text x="75" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="20" fill="#ffffff" letter-spacing="2">GRAND OLIVE</text>
+                        <text x="75" y="44" font-family="'Montserrat', sans-serif" font-weight="400" font-size="10" fill="#ebd7b2" letter-spacing="5">H O T E L</text>
+                    </svg>
+                </div>
+                <nav class="panel_navigation_links">
+                    <ul>
+                        <li><a href="index.html" class="panel_link">Anasayfa</a></li>
+                        <li><a href="odalar.html" class="panel_link">Odalar</a></li>
+                        <li><a href="imkanlar.html" class="panel_link">İmkanlarımız</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT SAYFA GÖRSEL BANNER ALANI (Subpage Hero) -->
+    <section class="subpage_hero" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80');">
+        <div class="subpage_hero_overlay"></div>
+        <div class="container subpage_hero_content">
+            <small>Konaklama</small>
+            <h1>Odalarımız & Süitlerimiz</h1>
+        </div>
+    </section>
+
+    <!-- ODALAR GRİD ALANI -->
+    <section class="section_padding bg_gray">
+        <div class="container">
+            <!-- 2 Sütunlu Izgara (Grid) Yapısı -->
+            <div class="rooms_page_grid">
+                <!-- Oda Kartı 1: Standart Suit -->
+                <div class="room_page_card">
+                    <div class="room_page_img">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80" alt="Standart Suit Oda">
+                    </div>
+                    <div class="room_page_details">
+                        <h3>Standart Suit Oda</h3>
+                        <p class="room_page_desc">
+                            Geniş oturma alanı, lüks detayları ve modern tasarımıyla kendinizi evinizde hissettirecek konforlu süitimiz. Çift kişilik yatak ve tam donanımlı banyo içerir.
+                        </p>
+                        <!-- Oda Olanak İkonları -->
+                        <ul class="room_amenity_icons">
+                            <li><i class="bi bi-wifi" title="Ücretsiz Wi-Fi"></i></li>
+                            <li><i class="bi bi-tv" title="LED TV"></i></li>
+                            <li><i class="bi bi-snow" title="Klima"></i></li>
+                            <li><i class="bi bi-cup-hot" title="Minibar"></i></li>
+                        </ul>
+                        <div class="room_page_footer">
+                            <span class="room_price">Lüks Konfor</span>
+                            <a href="iletisim.html" class="btn_outline">Rezerve Edin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oda Kartı 2: Delux Suit -->
+                <div class="room_page_card">
+                    <div class="room_page_img">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Delux Suit Oda">
+                    </div>
+                    <div class="room_page_details">
+                        <h3>Delux Suit Oda</h3>
+                        <p class="room_page_desc">
+                            Üstün tasarım standartları ve büyüleyici şehir manzarasıyla lüksün sınırlarını yeniden tanımlayan, özel çalışma ve dinlenme köşelerine sahip delüks süit.
+                        </p>
+                        <ul class="room_amenity_icons">
+                            <li><i class="bi bi-wifi"></i></li>
+                            <li><i class="bi bi-tv"></i></li>
+                            <li><i class="bi bi-snow"></i></li>
+                            <li><i class="bi bi-cup-hot"></i></li>
+                            <li><i class="bi bi-shield-lock" title="Kasa"></i></li>
+                        </ul>
+                        <div class="room_page_footer">
+                            <span class="room_price">Seçkin Detaylar</span>
+                            <a href="iletisim.html" class="btn_outline">Rezerve Edin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oda Kartı 3: Deluxe Corner Suite -->
+                <div class="room_page_card">
+                    <div class="room_page_img">
+                        <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=600&q=80" alt="Deluxe Corner Suite">
+                    </div>
+                    <div class="room_page_details">
+                        <h3>Deluxe Corner Suite</h3>
+                        <p class="room_page_desc">
+                            Otelin köşe konumlarında yer alan, panoramik şehir pencereleri ve geniş oturma alanıyla ferahlığın tadını çıkarabileceğiniz eşsiz bir köşe süit seçeneği.
+                        </p>
+                        <ul class="room_amenity_icons">
+                            <li><i class="bi bi-wifi"></i></li>
+                            <li><i class="bi bi-tv"></i></li>
+                            <li><i class="bi bi-snow"></i></li>
+                            <li><i class="bi bi-cup-hot"></i></li>
+                            <li><i class="bi bi-shield-lock"></i></li>
+                        </ul>
+                        <div class="room_page_footer">
+                            <span class="room_price">Panoramik Manzara</span>
+                            <a href="iletisim.html" class="btn_outline">Rezerve Edin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oda Kartı 4: Delux Twin -->
+                <div class="room_page_card">
+                    <div class="room_page_img">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" alt="Delux Twin Oda">
+                    </div>
+                    <div class="room_page_details">
+                        <h3>Delux Twin Oda</h3>
+                        <p class="room_page_desc">
+                            İki adet tek kişilik yatak barındıran, hem iş seyahatleri hem de arkadaş grupları için tasarlanmış geniş ve fonksiyonel delüks odamız.
+                        </p>
+                        <ul class="room_amenity_icons">
+                            <li><i class="bi bi-wifi"></i></li>
+                            <li><i class="bi bi-tv"></i></li>
+                            <li><i class="bi bi-snow"></i></li>
+                            <li><i class="bi bi-cup-hot"></i></li>
+                        </ul>
+                        <div class="room_page_footer">
+                            <span class="room_price">Ferah & Geniş</span>
+                            <a href="iletisim.html" class="btn_outline">Rezerve Edin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oda Kartı 5: Delux Single -->
+                <div class="room_page_card">
+                    <div class="room_page_img">
+                        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&q=80" alt="Delux Oda">
+                    </div>
+                    <div class="room_page_details">
+                        <h3>Delux Oda</h3>
+                        <p class="room_page_desc">
+                            Modern olanaklar, şık mobilyalar ve rahatlatıcı bir aydınlatma ile bezenmiş, çift kişilik geniş yatağıyla huzurlu bir uyku sunan standart delüks oda.
+                        </p>
+                        <ul class="room_amenity_icons">
+                            <li><i class="bi bi-wifi"></i></li>
+                            <li><i class="bi bi-tv"></i></li>
+                            <li><i class="bi bi-snow"></i></li>
+                            <li><i class="bi bi-cup-hot"></i></li>
+                        </ul>
+                        <div class="room_page_footer">
+                            <span class="room_price">Şık & Huzurlu</span>
+                            <a href="iletisim.html" class="btn_outline">Rezerve Edin</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oda Kartı 6: Standart Twin -->
+                <div class="room_page_card">
+                    <div class="room_page_img">
+                        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=600&q=80" alt="Standart Twin Oda">
+                    </div>
+                    <div class="room_page_details">
+                        <h3>Standart Twin Oda</h3>
+                        <p class="room_page_desc">
+                            İki adet ayrı tek kişilik yatak, modern çalışma masası ve tüm temel banyo olanaklarıyla konforlu bir konaklama imkanı sunan şık odamız.
+                        </p>
+                        <ul class="room_amenity_icons">
+                            <li><i class="bi bi-wifi"></i></li>
+                            <li><i class="bi bi-tv"></i></li>
+                            <li><i class="bi bi-snow"></i></li>
+                        </ul>
+                        <div class="room_page_footer">
+                            <span class="room_price">Fonksiyonel Tasarım</span>
+                            <a href="iletisim.html" class="btn_outline">Rezerve Edin</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAYFA ALTI ALANI (Footer) -->
+    <footer>
+        <div class="footer_bg">
+            <div class="footer_overlay"></div>
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" alt="Footer Background" class="footer_bg_img">
+        </div>
+        
+        <div class="container footer_content">
+            <div class="footer_grid">
+                <div class="footer_col">
+                    <h5>Bize Ulaşın</h5>
+                    <p class="footer_addr">Akyol, Atatürk Blv. No:34, 27010 Şahinbey/Gaziantep</p>
+                    <ul class="footer_contact_links">
+                        <li><strong>E-posta:</strong> <a href="mailto:info@grandolivehotel.com.tr">info@grandolivehotel.com.tr</a></li>
+                        <li><strong>Telefon:</strong> <a href="tel:03422204323">0 (342) 220 43 23</a></li>
+                    </ul>
+                </div>
+                <div class="footer_col">
+                    <h5>Şartlar & Koşullar</h5>
+                    <ul class="footer_links_list">
+                        <li><a href="#">Sürdürülebilirlik Politikası</a></li>
+                        <li><a href="#">Çerez Politikası</a></li>
+                    </ul>
+                </div>
+                <div class="footer_col">
+                    <h5>Keşfedin</h5>
+                    <ul class="footer_links_list grid_links">
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="odalar.html">Odalar</a></li>
+                        <li><a href="imkanlar.html">Spa & Restaurant</a></li>
+                        <li><a href="iletisim.html">Rezervasyon</a></li>
+                    </ul>
+                </div>
+                <div class="footer_col">
+                    <h5>E-Bülten</h5>
+                    <p class="newsletter_text">Kampanyalardan haberdar olun.</p>
+                    <form class="newsletter_form" onsubmit="event.preventDefault(); alert('Bültene kaydınız yapılmıştır!');">
+                        <div class="form_group">
+                            <input type="email" placeholder="E-Posta Adresiniz" required>
+                            <button type="submit" aria-label="Abone Ol"><i class="bi bi-send"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer_bottom">
+            <div class="container footer_bottom_flex">
+                <p>&copy; 2026 Grand Olive Hotel - Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

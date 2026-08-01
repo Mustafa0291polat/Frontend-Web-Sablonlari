@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr" data-color-theme="gold">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurumsal Dijital Davetiye Platformu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="guest-mode">
+
+  <!-- Ambient Light Background -->
+  <div class="ambient-bg">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      
+      <div class="brand-badge">
+        <div class="brand-icon-box">K</div>
+        <div>
+          <h1 class="brand-name">Kurumsal Davetiye</h1>
+          <div class="brand-tag">Dijital Etkinlik Platformu</div>
+        </div>
+      </div>
+
+      <!-- Presets Selector (Visible in Admin Mode) -->
+      <nav class="preset-tabs admin-controls-group" aria-label="Etkinlik Şablonları">
+        <button class="preset-pill active" data-key="acilis" onclick="App.setPreset('acilis')">
+          🏢 İşyeri Açılışı
+        </button>
+        <button class="preset-pill" data-key="toplanti" onclick="App.setPreset('toplanti')">
+          💼 Şirket Toplantısı
+        </button>
+        <button class="preset-pill" data-key="yildonumu" onclick="App.setPreset('yildonumu')">
+          🎉 Yıl Dönümü Gala
+        </button>
+        <button class="preset-pill" data-key="lansman" onclick="App.setPreset('lansman')">
+          🚀 Ürün Lansmanı
+        </button>
+        <button class="preset-pill" data-key="bayi" onclick="App.setPreset('bayi')">
+          🤝 Bayi Zirvesi
+        </button>
+        <button class="preset-pill" data-key="odul" onclick="App.setPreset('odul')">
+          🏆 Ödül Töreni
+        </button>
+      </nav>
+
+      <!-- Theme Color Selector (Visible for both Guest & Admin) -->
+      <div class="theme-selector-wrapper">
+        <select id="theme-select-dropdown" class="btn btn-outline theme-dropdown-ctrl" onchange="App.setColorTheme(this.value)" title="Davetiye Tema Rengini Seçin">
+          <option value="gold">✨ Altın & Lacivert</option>
+          <option value="sapphire">💎 Safir & Platin</option>
+          <option value="midnight-gold">👑 Gece Mavisi & Altın</option>
+          <option value="emerald">🌿 Zümrüt & Siber Teal</option>
+          <option value="amber-copper">🟧 Amber & Bakır</option>
+          <option value="rose-amethyst">🍇 Roz Altın & Asil Mor</option>
+        </select>
+      </div>
+
+      <!-- Navbar Action Toolbar -->
+      <div class="navbar-actions">
+        
+        <!-- Admin Controls Group (Hidden in Guest View by default) -->
+        <div class="admin-controls-group admin-toolbar-inner">
+          <!-- Lock/Unlock Envelope Trigger -->
+          <button class="btn btn-outline" onclick="App.lockEnvelope()" title="Davetiyeyi Tekrar Mühürle / Kilitle">
+            🔒 Zarfa Dön
+          </button>
+
+          <button class="btn btn-outline" onclick="App.openEditorModal()" title="Davetiye Metin ve Detaylarını Düzenle">
+            ✏️ Düzenle
+          </button>
+          <button class="btn btn-outline" onclick="App.openRSVPListModal()" title="Kayıtlı LCV Katılım Listesini İncele">
+            📋 LCV Listesi
+          </button>
+          <button class="btn btn-navy" onclick="window.print()" title="Yazdır veya PDF Kaydet">
+            🖨️ Yazdır / PDF
+          </button>
+        </div>
+
+        <!-- Toggle Button to switch between Guest View & Admin View -->
+        <button class="mode-toggle-btn admin-controls-group" id="mode-toggle-trigger" onclick="App.toggleAdminMode()" title="Düzenleme ve Yönetici Araçlarını Aç/Kapat">
+          ⚙️ Yönetici Girişi
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- 1. SEALED ENVELOPE SECTION (GATED ACCESS) -->
+    <section class="envelope-wrapper-section" id="envelope-wrapper">
+      <div class="envelope-card">
+        <div class="wax-seal-container" onclick="App.openEnvelope()" title="Davetiyeyi Açmak İçin Mühüre Tıklayın">
+          <div class="wax-seal-badge">
+            <div class="wax-seal-icon">✉️</div>
+            <div class="wax-seal-text">MÜHÜR</div>
+          </div>
+        </div>
+        <div class="envelope-company-tag" id="env-company-name">NEXUS HOLDİNG</div>
+        <h2 class="envelope-title">Sayın Konuğumuz</h2>
+        <p class="envelope-sub">
+          Özel kurumsal davetiyenizin içeriğini ve etkinlik detaylarını görüntülemek için lütfen mühüre tıklayınız.
+        </p>
+        <button class="btn btn-gold" onclick="App.openEnvelope()">
+          ✉️ Davetiyeyi Aç
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. INVITATION CARD & CONTENT SECTION (LOCKED UNTIL WAX SEAL OPENED) -->
+    <div class="content-locked-wrapper" id="invitation-content-wrapper">
+      <!-- Uniquely rendered per preset via App.render() in script.js -->
+    </div>
+
+    <!-- Corporate Footer -->
+    <footer class="app-footer">
+      <div>© 2026 Kurumsal Etkinlik & Dijital Davetiye Platformu. Tüm hakları saklıdır.</div>
+      <div style="font-size:0.8rem;">🔒 Uçtan Uca Güvenli LCV & Kayıt Yönetimi</div>
+      <div class="footer-admin-link" onclick="App.toggleAdminMode()" title="Yönetici Paneli (Ctrl+Shift+A)">
+        ⚙️ Yönetici Paneli Girişi
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Modals -->
+  <!-- 1. Editor Modal -->
+  <div class="modal-overlay" id="editor-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="App.closeModals()">&times;</button>
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--navy-primary); margin-bottom:1rem;">
+        ✏️ Davetiye İçerik Düzenleyici
+      </h3>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Şirket / Kurum Adı</label>
+        <input type="text" id="edit-company" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Etkinlik Başlığı</label>
+        <input type="text" id="edit-title" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Davet Metni</label>
+        <textarea id="edit-desc" class="input-ctrl" rows="3"></textarea>
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Tarih Metni</label>
+        <input type="text" id="edit-date-text" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Tarih (Sayaç için ISO: YYYY-MM-DD)</label>
+        <input type="date" id="edit-date-iso" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Saat Aralığı</label>
+        <input type="text" id="edit-time" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Mekan Adı</label>
+        <input type="text" id="edit-venue" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Açık Adres</label>
+        <input type="text" id="edit-address" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Kıyafet Kodu (Dress Code)</label>
+        <input type="text" id="edit-dresscode" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">Otopark & Vale Bilgisi</label>
+        <input type="text" id="edit-valet" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:0.85rem;">
+        <label class="input-lbl">LCV Son Tarihi</label>
+        <input type="text" id="edit-deadline" class="input-ctrl">
+      </div>
+
+      <div class="input-group" style="margin-bottom:1.25rem;">
+        <label class="input-lbl">WhatsApp LCV Telefon Numarası (Ülke kodu ile: Örn 905550000000)</label>
+        <input type="text" id="edit-phone" class="input-ctrl" placeholder="905550000000">
+      </div>
+
+      <div style="display:flex; gap:0.75rem;">
+        <button class="btn btn-gold" style="flex:1;" onclick="App.saveEditorChanges()">
+          💾 Kaydet & Uygula
+        </button>
+        <button class="btn btn-outline" onclick="App.closeModals()">İptal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. RSVP List Modal -->
+  <div class="modal-overlay" id="rsvp-list-modal">
+    <div class="modal-box" style="max-width:680px;">
+      <button class="modal-close-btn" onclick="App.closeModals()">&times;</button>
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--navy-primary); margin-bottom:0.5rem;">
+        📋 Kayıtlı LCV Katılımcı Listesi
+      </h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+        Tarafınıza ulaşan konuk bildirimleri listesi:
+      </p>
+
+      <div class="table-responsive">
+        <table style="width:100%; min-width:480px; border-collapse:collapse; font-size:0.88rem; margin-bottom:1.25rem;">
+          <thead>
+            <tr style="background:#f1f5f9; text-align:left; border-bottom:2px solid var(--border-subtle);">
+              <th style="padding:10px;">Ad Soyad</th>
+              <th style="padding:10px;">Kurum</th>
+              <th style="padding:10px;">Durum</th>
+              <th style="padding:10px; text-align:center;">Kişi</th>
+              <th style="padding:10px;">Tarih</th>
+            </tr>
+          </thead>
+          <tbody id="rsvp-table-body">
+            <!-- Rendered via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:space-between;">
+        <button class="btn btn-gold" onclick="App.exportRSVPsToCSV()">📊 Excel/CSV İndir</button>
+        <button class="btn btn-outline" onclick="App.closeModals()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Dress Code Modal -->
+  <div class="modal-overlay" id="dresscode-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="App.closeModals()">&times;</button>
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--navy-primary); margin-bottom:0.75rem;">
+        👔 Kıyafet Kodu Rehberi
+      </h3>
+      <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:1rem;">
+        Kurumsal davetimizde konuklarımızın uyum sağlaması rica olunan kıyafet kodları:
+      </p>
+      
+      <div style="background:#f8fafc; padding:1.25rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); margin-bottom:1rem;">
+        <h4 style="color:var(--navy-primary); font-weight:700; margin-bottom:0.3rem;">👔 Dark Suit / Business Formal</h4>
+        <p style="font-size:0.88rem; color:var(--text-sub);">Erkekler için koyu renk (lacivert, siyah, füme) takım elbise ve kravat; kadınlar için kurumsal şık elbise veya döpiyer.</p>
+      </div>
+
+      <div style="background:#f8fafc; padding:1.25rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); margin-bottom:1.25rem;">
+        <h4 style="color:var(--navy-primary); font-weight:700; margin-bottom:0.3rem;">👗 Black Tie / Gala Attire</h4>
+        <p style="font-size:0.88rem; color:var(--text-sub);">Erkekler için smokin veya koyu renk takım elbise; kadınlar için uzun gece elbisesi veya şık gala kıyafeti.</p>
+      </div>
+
+      <button class="btn btn-navy" style="width:100%;" onclick="App.closeModals()">Anladım</button>
+    </div>
+  </div>
+
+  <!-- 4. Venue Map Modal -->
+  <div class="modal-overlay" id="venue-modal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="App.closeModals()">&times;</button>
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--navy-primary); margin-bottom:0.5rem;">
+        📍 Mekan & Harita Yol Tarifi
+      </h3>
+      <div style="background:#f8fafc; padding:1.25rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); margin-bottom:1.25rem;">
+        <h4 style="color:var(--navy-primary); font-weight:700; font-size:1.05rem;" id="venue-modal-name">Maslak Zirve Kule</h4>
+        <p style="font-size:0.9rem; color:var(--text-sub); margin-top:0.2rem;" id="venue-modal-addr">Maslak Mah., Büyükdere Cad. No: 42, Sarıyer / İstanbul</p>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:0.75rem;">
+        <button class="btn btn-navy" onclick="App.openMapApp('google')">
+          🗺️ Google Maps ile Yol Tarifi Al
+        </button>
+        <button class="btn btn-outline" onclick="App.openMapApp('yandex')">
+          🧭 Yandex Navigasyon Aç
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Engine -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

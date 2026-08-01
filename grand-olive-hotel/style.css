@@ -1,0 +1,1971 @@
+/* 
+  =========================================
+  GRAND OLIVE HOTEL - ANA CSS STİL DOSYASI
+  =========================================
+  Bu dosya, web sitesinin tüm görsel tasarımını ve JavaScript kullanmadan 
+  etkileşimli (interaktif) olan özelliklerini yönetir.
+  
+  Renk Paleti (Orijinal Tuğcan Otel renkleriyle birebir eşleşen tonlar):
+    - Birincil (Primary): #444e23 (Zeytin Yeşili)
+    - Vurgu/Altın (Accent/Gold): #ebd7b2 (Mat Altın/Bej)
+    - Koyu Renkler (Dark): #24262d (Kömür/Koyu Gri)
+    - Açık Arka Plan (Light BG): #faf8f5 (Sıcak Açık Gri)
+    - Metin Rengi (Text): #4b514d (Koyu Füme)
+*/
+
+/* 
+  1. CSS DEĞİŞKENLERİ (CSS Variables)
+  ----------------------------------
+  Renk ve yazı tipi gibi sık kullanılan değerleri tek bir yerden yönetmek için kullanılır.
+  Değişiklik gerektiğinde sadece burayı güncellemek yeterlidir.
+*/
+:root {
+    --primary: #234e25;
+    --accent: #bcebb292;
+    --dark: #24262d;
+    --light-bg: #faf8f5;
+    --text: #4b514d;
+    --white: #ffffff;
+    --border-color: #ededed;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-handwritten: 'Caveat', cursive;
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Yumuşak animasyon geçiş efekti */
+}
+
+/* 
+  2. SIFIRLAMA VE TEMEL AYARLAR (Reset & Base)
+  --------------------------------------------
+  Tarayıcıların varsayılan stil farklılıklarını gidermek için temel elemanlar sıfırlanır.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding değerlerinin elemanın toplam genişliğini bozmasını engeller */
+}
+
+html {
+    scroll-behavior: smooth; /* Sayfa içi linklere tıklanınca kayarak gitmeyi sağlar */
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-heading);
+    color: var(--text);
+    background-color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden; /* Sayfanın sağa doğru taşarak yatay kaydırma çubuğu çıkarmasını engeller */
+}
+
+a {
+    text-decoration: none; /* Linklerin altındaki varsayılan çizgiyi kaldırır */
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+ul {
+    list-style: none; /* Liste elemanlarının başındaki noktaları kaldırır */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+/* 
+  3. YARDIMCI VE ORTAK SINIFLAR (Utility Classes)
+  -----------------------------------------------
+  Tüm sayfalarda tekrar kullanılabilen şablon sınıflardır.
+*/
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section_padding {
+    padding: 100px 0; /* Bölümler arası dikey boşluklar */
+}
+
+.bg_gray {
+    background-color: var(--light-bg);
+}
+
+.bg_white {
+    background-color: var(--white);
+}
+
+.img_rounded {
+    border-radius: 12px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.section_title {
+    margin-bottom: 50px;
+}
+
+/* Bölüm üstlerindeki el yazısı küçük başlıklar */
+.section_title small {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.section_title h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.section_title h3 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--primary);
+}
+
+/* 
+  4. INTERAKTİF GEÇİŞ HACKLERİ (CSS Checkbox Hack)
+  ------------------------------------------------
+  JavaScript olmadan tıklama olaylarını yönetmek için gizli HTML checkbox elemanları kullanılır.
+  "~" (sibling) seçicisi ile checkbox seçildiğinde (:checked) diğer elemanların stilleri değiştirilir.
+*/
+.side_menu_toggle_checkbox,
+.cookie_toggle_checkbox {
+    display: none; /* Checkbox kutularını ekranda gizleriz */
+}
+
+/* 
+  Checkbox seçildiğinde (yani menü aç butonuna tıklandığında):
+  Yan menü panelini görünür yaparız.
+*/
+.side_menu_toggle_checkbox:checked ~ #side_panel {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Yan menünün sağdan içeri kaymasını sağlar */
+.side_menu_toggle_checkbox:checked ~ #side_panel .panel_content {
+    right: 0;
+}
+
+/* 
+  Menü açıkken Hamburger butonunun iç çizgisini yok edip 
+  alt ve üst çizgileri 45 derece döndürerek bir 'X' (çarpı) işareti oluştururuz.
+*/
+.side_menu_toggle_checkbox:checked ~ .fixed_header .hamburger_inner {
+    background-color: transparent;
+}
+
+.side_menu_toggle_checkbox:checked ~ .fixed_header .hamburger_inner::before {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.side_menu_toggle_checkbox:checked ~ .fixed_header .hamburger_inner::after {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* 
+  Çerez onay checkbox'ı işaretlendiğinde (Kabul ediyorum butonuna tıklandığında):
+  Çerez barını aşağı doğru kaydırarak gizleriz.
+*/
+.cookie_toggle_checkbox:checked ~ #cookie_bar {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 
+  5. BUTONLAR (Buttons)
+  ---------------------
+*/
+.btn_book {
+    background-color: var(--accent);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: 2px solid var(--accent);
+    display: inline-block;
+}
+
+.btn_book:hover {
+    background-color: transparent;
+    color: var(--accent);
+}
+
+.btn_outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.btn_outline:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+/* 
+  6. ÜST MENÜ VE NAVİGASYON (Header & Navigation)
+  -----------------------------------------------
+  Glassmorphism (buzlu cam) efekti verilerek arka planla yumuşak geçiş yapması sağlanmıştır.
+*/
+.fixed_header {
+    position: sticky; /* Sayfa kaydırılsa dahi en üstte sabit kalmasını sağlar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(36, 38, 45, 0.9); /* Yarı şeffaf koyu zemin */
+    backdrop-filter: blur(10px); /* Arka planı blurlama (Buzlu cam efekti) */
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: var(--transition-smooth);
+}
+
+.top_menu {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 0;
+}
+
+.top_menu_right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.lang-select {
+    background-color: transparent;
+    color: var(--white);
+    border: none;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+}
+
+.lang-select option {
+    color: var(--dark);
+    background-color: var(--white);
+}
+
+.nav_container {
+    padding: 15px 0;
+}
+
+.navbar_flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo_svg {
+    height: 46px;
+    color: var(--white);
+    transition: var(--transition-smooth);
+}
+
+.main_navigation {
+    display: flex;
+    align-items: center;
+}
+
+.nav_list {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav_link {
+    color: var(--white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 10px 0;
+    position: relative;
+    display: block;
+}
+
+/* Link hover çizgi animasyonu */
+.nav_link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: var(--transition-smooth);
+}
+
+.nav_link:hover::after,
+.nav_link.active::after {
+    width: 100%;
+}
+
+.nav_link:hover,
+.nav_link.active {
+    color: var(--accent);
+}
+
+/* 
+  7. ALT MENÜ AÇILIR LİSTELERİ (Dropdown Menus)
+  ---------------------------------------------
+*/
+.submenu {
+    position: relative;
+}
+
+.dropdown_menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px); /* Varsayılan olarak biraz aşağıda bekler */
+    background-color: var(--dark);
+    width: 240px;
+    padding: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+}
+
+/* Üzerine gelindiğinde yukarı kayarak yumuşakça görünür olur */
+.submenu:hover .dropdown_menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown_menu li a {
+    display: block;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 10px 25px;
+    border-left: 3px solid transparent;
+}
+
+.dropdown_menu li a:hover {
+    color: var(--accent);
+    background-color: rgba(255, 255, 255, 0.03);
+    border-left-color: var(--accent);
+}
+
+/* Hamburger Çizgileri */
+.hamburger_btn {
+    width: 30px;
+    height: 24px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.hamburger_box {
+    width: 24px;
+    height: 18px;
+    position: relative;
+}
+
+.hamburger_inner {
+    width: 100%;
+    height: 2px;
+    background-color: var(--white);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: var(--transition-smooth);
+}
+
+.hamburger_inner::before,
+.hamburger_inner::after {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background-color: var(--white);
+    position: absolute;
+    left: 0;
+    transition: var(--transition-smooth);
+}
+
+.hamburger_inner::before { top: -8px; }
+.hamburger_inner::after { bottom: -8px; }
+
+/* 
+  8. GİRİŞ VİDEO EKRANI (Hero Section)
+  -----------------------------------
+*/
+.hero_section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: -110px; /* Header yüksekliği kadar yukarı kaydırarak tam ekran olmasını sağlar */
+    padding-top: 110px;
+}
+
+.hero_image_bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero_bg_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Görselin ekranı esnetmeden kaplamasını sağlar */
+}
+
+/* Videonun üzerine koyu bir katman atarak metinlerin okunmasını kolaylaştırır */
+.hero_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(36, 38, 45, 0.4) 0%, rgba(36, 38, 45, 0.7) 100%);
+    z-index: 2;
+}
+
+.hero_content {
+    position: relative;
+    z-index: 3;
+    color: var(--white);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero_subtitle {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards 0.3s;
+}
+
+.hero_title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeInUp 1s ease forwards 0.6s;
+}
+
+.hero_desc {
+    font-size: 1.15rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeInUp 1s ease forwards 0.9s;
+}
+
+.btn_hero_explore {
+    background-color: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 15px 40px;
+    border-radius: 30px;
+    border: 2px solid var(--white);
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeInUp 1s ease forwards 1.2s;
+}
+
+.btn_hero_explore:hover {
+    background-color: var(--white);
+    color: var(--primary);
+}
+
+.scroll_indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.btn_scroll {
+    display: flex;
+    justify-content: center;
+    width: 30px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+}
+
+.mouse_wheel {
+    width: 6px;
+    height: 10px;
+    background-color: var(--white);
+    border-radius: 50%;
+    margin-top: 8px;
+    animation: scrollAnimation 1.5s infinite;
+}
+
+/* 
+  9. AÇILIR YAN PANEL MENÜ (Side Panel Menu)
+  -----------------------------------------
+*/
+.panel_menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+}
+
+.panel_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(36, 38, 45, 0.85);
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+}
+
+.panel_content {
+    position: absolute;
+    top: 0;
+    right: -100%; /* Başlangıçta ekranın dışındadır */
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    background-color: var(--dark);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.panel_close_btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 2.2rem;
+    color: var(--white);
+    cursor: pointer;
+}
+
+.panel_logo {
+    margin-bottom: 50px;
+}
+
+.panel_navigation_links {
+    margin-bottom: 50px;
+}
+
+.panel_navigation_links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu_item_wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 12px;
+}
+
+.panel_link {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.menu_item_wrap:hover .panel_link {
+    color: var(--accent);
+    transform: translateX(10px);
+}
+
+.panel_item_img {
+    width: 70px;
+    height: 50px;
+    border-radius: 6px;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: var(--transition-smooth);
+}
+
+.menu_item_wrap:hover .panel_item_img {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.panel_item_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.panel_details {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.panel_info_col h5 {
+    color: var(--accent);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.panel_info_col p,
+.contacts_list li {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.contacts_list li {
+    margin-bottom: 8px;
+}
+
+.panel_socials {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.panel_socials a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel_socials a:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+}
+
+/* 
+  10. HAKKIMIZDA BÖLÜMÜ (About Section)
+  -----------------------------------
+*/
+.about_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about_intro .lead_text {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--primary);
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.about_intro .body_text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 30px;
+}
+
+.about_intro .signature {
+    font-family: var(--font-handwritten);
+    font-size: 2.2rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.parallax_image_wrap {
+    position: relative;
+    padding-bottom: 60px;
+}
+
+.main_img {
+    width: 90%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* İki resmin üst üste binmesini sağlayan tasarım */
+.overlapping_img_box {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border: 8px solid var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* 
+  11. ODALAR CAROUSEL BÖLÜMÜ (Rooms Carousel with Scroll Snap)
+  -------------------------------------------------------------
+  Kullanıcıların fareyle veya dokunarak kaydırabileceği CSS tabanlı karusel.
+*/
+.row_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.rooms_carousel_container {
+    position: relative;
+    margin-top: 40px;
+}
+
+.rooms_carousel {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* Kartların tam sınırda tak diye oturmasını sağlar */
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Karusel altındaki yatay kaydırma çubuğunun tasarımı */
+.rooms_carousel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.rooms_carousel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.rooms_carousel::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.room_card {
+    flex: 0 0 calc(33.333% - 20px); /* Yan yana 3 adet sığacak genişlik */
+    scroll-snap-align: start;
+    min-width: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--white);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.room_card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.room_img_wrapper {
+    position: relative;
+    height: 450px;
+    overflow: hidden;
+}
+
+.room_img_wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.room_card:hover img {
+    transform: scale(1.1); /* Hover olunca resmi yakınlaştırır */
+}
+
+.room_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 40%, rgba(36, 38, 45, 0.8) 100%);
+}
+
+.room_info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    color: var(--white);
+}
+
+.room_info h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.btn_view_details {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* 
+  12. AKAN YAZI BANDI (Marquee Text)
+  ---------------------------------
+  Sonsuz yatay kayma efekti veren CSS animasyonu.
+*/
+.marquee_section {
+    background-color: var(--primary);
+    color: var(--accent);
+    padding: 25px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee_track {
+    display: inline-block;
+    animation: marqueeAnimation 30s linear infinite; /* 30 saniyede bir tur döner */
+}
+
+.marquee_content {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* 
+  13. İMKANLAR VE HİZMETLER (Amenities Row)
+  -----------------------------------------
+*/
+.facility_row {
+    display: flex;
+    gap: 80px;
+    margin-bottom: 100px;
+}
+
+.facility_row:last-child {
+    margin-bottom: 0;
+}
+
+.facility_row.reverse_row {
+    flex-direction: row-reverse; /* Resmi sağa, metni sola atmayı sağlar */
+}
+
+.facility_img_col {
+    flex: 1;
+}
+
+.pinned_img_container {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.pinned_img_container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.facility_text_col {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.facility_desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+.btn_text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn_text:hover {
+    color: var(--accent);
+}
+
+/* 
+  14. BLOG KARTLARI (Blog Section Grid)
+  ------------------------------------
+*/
+.blog_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Yan yana 3 eşit sütun */
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.blog_card {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--white);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.blog_img {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.blog_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.blog_card:hover .blog_img img {
+    transform: scale(1.08);
+}
+
+.blog_date {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: var(--accent);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+.blog_info {
+    padding: 30px;
+}
+
+.blog_info small {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.blog_info h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    line-height: 1.4;
+    margin-bottom: 20px;
+    min-height: 56px;
+}
+
+.read_more {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.blog_card:hover .read_more {
+    color: var(--primary);
+}
+
+/* 
+  15. MİSAFİR YORUMLARI (Testimonials Carousel)
+  --------------------------------------------
+  Pure CSS ile otomatik olarak değişen (Fading) slayt gösterisi.
+*/
+.testimonials_section {
+    position: relative;
+    padding: 120px 0;
+    overflow: hidden;
+    color: var(--white);
+}
+
+.testimonials_bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.testimonials_bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(36, 38, 45, 0.7);
+    z-index: 2;
+}
+
+.testimonials_bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.testimonials_content {
+    position: relative;
+    z-index: 3;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.white_subtitle {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-size: 2.2rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.white_title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.testimonial_carousel {
+    position: relative;
+    min-height: 250px;
+}
+
+.testimonial_slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    animation: cssSlideshow 10s infinite; /* Toplam 10 saniyelik sonsuz döngü */
+}
+
+/* İkinci slaytın 5 saniye gecikmeyle başlamasını sağlar (Böylece sırayla görünürler) */
+.testimonial_slide:nth-child(1) { animation-delay: 0s; }
+.testimonial_slide:nth-child(2) { animation-delay: 5s; }
+
+/* 
+  Otomatik Slayt Gösterisi Keyframe Animasyonu
+  Slaytların yumuşakça solup açılmasını (fade-in/fade-out) yönetir.
+*/
+@keyframes cssSlideshow {
+    0%, 45% {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+    50%, 95% {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+}
+
+.avatar_box {
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+    border: 3px solid var(--accent);
+}
+
+.avatar_box h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.comment_text {
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 
+  16. REZERVASYON BANNER (Booking CTA Section)
+  --------------------------------------------
+*/
+.booking_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--white);
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.booking_text {
+    max-width: 60%;
+}
+
+.booking_desc {
+    margin-top: 15px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.booking_phone a {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.booking_phone i {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.booking_phone span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text);
+    text-transform: uppercase;
+}
+
+.booking_phone strong {
+    font-size: 1.4rem;
+    color: var(--primary);
+}
+
+.btn_book_now {
+    background-color: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 30px;
+    border: 2px solid var(--primary);
+    box-shadow: 0 5px 15px rgba(68, 78, 35, 0.2);
+    transition: var(--transition-smooth);
+}
+
+.btn_book_now:hover {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+/* 
+  17. SAYFA ALTI BÖLÜMÜ (Footer)
+  ------------------------------
+*/
+footer {
+    position: relative;
+    background-color: var(--dark);
+    color: var(--white);
+    overflow: hidden;
+    z-index: 5;
+}
+
+.footer_bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.footer_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(36, 38, 45, 0.92);
+    z-index: 2;
+}
+
+.footer_bg_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.footer_content {
+    position: relative;
+    z-index: 3;
+    padding: 80px 0 50px;
+}
+
+.footer_grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+    gap: 50px;
+}
+
+.footer_col h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer_addr {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.footer_contact_links li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.footer_contact_links li a {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.footer_contact_links li a:hover {
+    color: var(--accent);
+}
+
+.footer_socials {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.footer_socials a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer_socials a:hover {
+    background-color: var(--accent);
+    color: var(--primary);
+}
+
+.footer_links_list li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.footer_links_list li a {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.footer_links_list li a:hover {
+    color: var(--accent);
+}
+
+.footer_links_list.grid_links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+}
+
+.newsletter_text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 20px;
+}
+
+.newsletter_form .form_group {
+    position: relative;
+    width: 100%;
+}
+
+.newsletter_form input {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    color: var(--white);
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.newsletter_form button {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.newsletter_form button:hover {
+    background-color: var(--white);
+}
+
+.footer_bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 30px 0;
+    margin-top: 50px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer_bottom_flex {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 
+  YUKARI ÇIK BUTONU (Back to Top Button)
+  -----------------------------------------
+*/
+.back_to_top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 44px;
+    height: 44px;
+    background-color: var(--accent);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    z-index: 99;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: var(--transition-smooth);
+}
+
+.back_to_top:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+/* 
+  SAYFA YÜKLENME GEÇİŞİ (Preloader - Pure CSS)
+  -------------------------------------------
+  Sayfa ilk açıldığında gösterilen ve 1.5s sonra yukarı kayarak 
+  kaybolan modern yüklenme ekranı geçişi.
+*/
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--dark);
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Fading animasyonu bitince alt elemanlara tıklanabilmesini sağlar */
+    animation: fadeOutPreloader 0.8s forwards 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.preloader_content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.loader_circle {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(235, 215, 178, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--accent);
+    animation: spinLoader 0.8s linear infinite;
+}
+
+@keyframes fadeOutPreloader {
+    0% {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-100%); /* Yukarı doğru kayarak sayfayı açar */
+    }
+}
+
+@keyframes spinLoader {
+    to { transform: rotate(360deg); }
+}
+
+/* 
+  SAYFA SONU FOOTER GEÇİŞİ (Footer Reveal Parallax - Pure CSS)
+  -------------------------------------------------------------
+  Masaüstü ekranlarda sayfa aşağı kaydırıldıkça footer içeriğinin 
+  sayfanın arkasından 'açığa çıkarak' (reveal) görünmesini sağlayan efekt.
+*/
+@media (min-width: 1025px) {
+    footer {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        z-index: -10; /* İçeriğin arkasında kalır */
+        height: 450px;
+    }
+    
+    /* Footer'ın arkadan çıkabilmesi için ana içeriğin altından boşluk bırakılır */
+    main {
+        margin-bottom: 450px;
+        background-color: var(--white);
+        position: relative;
+        z-index: 2; /* Footer'ı kapatacak şekilde önde yer alır */
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08); /* Yumuşak bir gölge çizgisi oluşturur */
+    }
+
+    /* Arka planı gri olan alt sayfalar için main arka plan ayarı */
+    body.subpage main {
+        background-color: var(--light-bg);
+    }
+}
+
+
+/* 
+  19. ÇEREZ UYARI BANNERI (Cookie Bar)
+  -----------------------------------
+*/
+.cookie_bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    padding: 20px 0;
+    z-index: 1000;
+    transform: translateY(0);
+    transition: var(--transition-smooth);
+}
+
+.cookie_content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.cookie_content p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.cookie_content a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.btn_cookie_accept {
+    background-color: var(--accent);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 24px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn_cookie_accept:hover {
+    background-color: var(--white);
+}
+
+/* 
+  20. ÇOKLU SAYFA (MULTI-PAGE) TASARIMI VE BANNERLARI
+  --------------------------------------------------
+*/
+.subpage_hero {
+    position: relative;
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    margin-top: -110px; /* Üst menüyü kapatmaması için eksi marjin */
+    padding-top: 110px;
+}
+
+.subpage_hero_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(36, 38, 45, 0.7);
+    z-index: 1;
+}
+
+.subpage_hero_content {
+    position: relative;
+    z-index: 2;
+}
+
+.subpage_hero_content small {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-size: 2.2rem;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+
+.subpage_hero_content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+/* ALT SAYFA: ODALAR GRID LISTELEME */
+.rooms_page_grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Yan yana 2 sütun */
+    gap: 40px;
+}
+
+.room_page_card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+}
+
+.room_page_img {
+    height: 300px;
+    overflow: hidden;
+}
+
+.room_page_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.room_page_card:hover .room_page_img img {
+    transform: scale(1.06);
+}
+
+.room_page_details {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.room_page_details h3 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.room_page_desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: var(--text);
+}
+
+.room_amenity_icons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.room_amenity_icons i {
+    font-size: 1.3rem;
+    color: var(--primary);
+    opacity: 0.8;
+}
+
+.room_page_footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+.room_price {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* ALT SAYFA: İLETİŞİM SAYFASI */
+.contact_grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* Form alanı bilgi alanından biraz daha geniş */
+    gap: 60px;
+}
+
+.contact_form_box,
+.contact_info_box {
+    background-color: var(--white);
+    padding: 50px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.03);
+}
+
+.contact_form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form_input_wrap input,
+.form_textarea_wrap textarea {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid var(--border-color);
+    background-color: var(--light-bg);
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: var(--transition-smooth);
+}
+
+.form_input_wrap input:focus,
+.form_textarea_wrap textarea:focus {
+    border-color: var(--primary);
+    background-color: var(--white);
+}
+
+.contact_detail_links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.contact_detail_links li {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.contact_detail_links i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.contact_detail_links strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.contact_detail_links p {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.map_placeholder {
+    width: 100%;
+    height: 250px;
+    border-radius: 8px;
+    background-color: var(--light-bg);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border-color);
+}
+
+.map_graphic {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--primary);
+}
+
+.map_graphic i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.map_graphic span {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* 
+  21. ANIMASYON KEYFRAMELERİ (Keyframes)
+  ------------------------------------
+*/
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scrollAnimation {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(12px); opacity: 0.3; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes marqueeAnimation {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); } /* Sol tarafa doğru yarısı kadar kayar */
+}
+
+/* 
+  22. DUYARLI TASARIM (Media Queries)
+  ----------------------------------
+  Ekran genişliklerine göre tasarımların değişmesini sağlar (Mobil ve Tablet).
+*/
+@media (max-width: 1024px) {
+    /* Tablet ve küçük ekranlar */
+    .container {
+        padding: 0 30px;
+    }
+    .about_grid {
+        grid-template-columns: 1fr; /* Izgarayı tek sütuna düşürür */
+        gap: 50px;
+    }
+    .about_intro {
+        text-align: center;
+    }
+    .about_intro .signature {
+        display: block;
+        margin-top: 15px;
+    }
+    .parallax_image_wrap {
+        display: flex;
+        justify-content: center;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .main_img {
+        width: 100%;
+    }
+    .overlapping_img_box {
+        right: -30px;
+        bottom: -30px;
+    }
+    .rooms_carousel .room_card {
+        flex: 0 0 calc(50% - 15px); /* Odaları yan yana 2 taneye düşürür */
+    }
+    .rooms_page_grid {
+        grid-template-columns: 1fr;
+    }
+    .contact_grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .facility_row {
+        flex-direction: column !important;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+    .pinned_img_container {
+        height: 350px;
+    }
+    .blog_grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .blog_card:last-child {
+        display: none;
+    }
+    .footer_grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobil ekranlar */
+    .top_menu {
+        display: none; /* Üst ince dili gizler */
+    }
+    .nav_link, .btn_book {
+        display: none; /* Üst menü linklerini gizler, mobil menüyü zorunlu kılar */
+    }
+    .hamburger_btn {
+        display: flex;
+    }
+    .hero_title {
+        font-size: 2.2rem;
+    }
+    .hero_desc {
+        font-size: 0.95rem;
+    }
+    .section_title h2 {
+        font-size: 2rem;
+    }
+    .subpage_hero h1 {
+        font-size: 2.2rem;
+    }
+    .rooms_carousel .room_card {
+        flex: 0 0 100%; /* Mobilde her oda kartı ekranı kaplar */
+    }
+    .blog_grid {
+        grid-template-columns: 1fr;
+    }
+    .blog_card:last-child {
+        display: block;
+    }
+    .news_grid {
+        grid-template-columns: 1fr;
+    }
+    .booking_row {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+        gap: 30px;
+    }
+    .booking_text {
+        max-width: 100%;
+    }
+    .booking_phone a {
+        justify-content: center;
+    }
+    .contact_form_box,
+    .contact_info_box {
+        padding: 30px;
+    }
+    .form_row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .footer_grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .footer_socials {
+        justify-content: center;
+    }
+    .footer_links_list.grid_links {
+        justify-content: center;
+    }
+    .cookie_content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}

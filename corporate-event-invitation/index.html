@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<!-- 
+  ======================================================
+  CORPORATE EVENT INVITATION - ULTRALUXE EDITION
+  ======================================================
+-->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Nexus Corp | VIP Lansman & Kurumsal Davet</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome İkon Seti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Stil Dosyası -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. MÜZİK ÇALAR KONTROLÜ -->
+    <div style="display:none">
+        <audio id="bg-audio" loop muted>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        </audio>
+    </div>
+    <div id="audio-control" class="audio_btn" title="Müziği Başlat / Durdur">
+        <i class="fa-solid fa-volume-high music_icon rotate_music"></i>
+    </div>
+
+    <!-- 2. ŞAŞAALI VE PRESTİJLİ GEOMETRİK V-KAPAK ZARF SİSTEMİ -->
+    <input type="checkbox" id="invitation-opener" class="opener_checkbox">
+
+    <div class="envelope_screen" id="envelope-screen">
+        <div class="envelope_container_3d">
+            <!-- Arka Zarf Gövdesi -->
+            <div class="envelope_back_panel"></div>
+            
+            <!-- Üçgen Katlanan Geometrik Altın Detaylı Üst Kapak -->
+            <div class="envelope_top_flap">
+                <div class="flap_gold_border"></div>
+                <div class="flap_center_crest">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>NEXUS EXCLUSIVE</span>
+                </div>
+            </div>
+
+            <!-- Ön Zarf Cebi Katmanları -->
+            <div class="envelope_pocket_left"></div>
+            <div class="envelope_pocket_right"></div>
+            <div class="envelope_pocket_bottom"></div>
+
+            <!-- Altın Varaklı İpek Kurdeleler -->
+            <div class="silk_ribbon ribbon_horizontal"><span class="ribbon_gold_stripe"></span></div>
+            <div class="silk_ribbon ribbon_vertical"><span class="ribbon_gold_stripe"></span></div>
+
+            <!-- Ortada Işıldayan 3D Altın & Lacivert Mühür -->
+            <label for="invitation-opener" class="diamond_seal_btn" title="Davetiyeyi Açmak İçin Dokunun">
+                <div class="diamond_seal_core">
+                    <div class="seal_sparkle"></div>
+                    <i class="fa-solid fa-layer-group seal_gem_icon"></i>
+                    <span class="seal_monogram_text">NEXUS</span>
+                    <span class="seal_sub_text">VIP INVITATION</span>
+                    <div class="seal_halo"></div>
+                </div>
+            </label>
+
+            <div class="helper_text">✦ MÜHRE DOKUNARAK KURDELEYİ ÇÖZÜN ✦</div>
+        </div>
+    </div>
+
+    <!-- 3. AYDINLIK KURUMSAL ARKA PLAN -->
+    <div class="animated_corporate_bg">
+        <div class="bg_gradient_layer"></div>
+        <div class="bg_grid_layer"></div>
+    </div>
+
+    <canvas id="corporate-canvas"></canvas>
+
+    <main class="main_app">
+        <!-- BÖLÜM 1: GİRİŞ VE HERO ALANI -->
+        <section class="hero_section">
+            <div class="hero_logo_badge"><i class="fa-solid fa-layer-group"></i> NEXUS CORP</div>
+            <p class="hero_subtitle">YENİ DÖNEM & LANSMAN DAVETİ</p>
+            <h1 class="hero_title">Geleceği Birlikte İnşa Ediyoruz</h1>
+
+            <div class="glass_card reveal_zoom">
+                <p class="hero_invitation_text">
+                    "Şirketimizin yeni genel merkez açılışı ve vizyon lansmanında, başarılarımızı paylaştığımız siz değerli iş ortaklarımızı aramızda görmekten onur duyarız."
+                </p>
+                <div class="divider_ornament">✦ 🏢 ✦</div>
+                <p style="font-size:0.95rem; letter-spacing:4px; color:var(--corporate-navy); font-weight:800;">
+                    15 EKİM 2026 • SAAT 19:00
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2: DİNAMİK GERİ SAYIM SAYACI -->
+        <section class="section_padding">
+            <div class="glass_card reveal_zoom">
+                <h2 class="section_title"><i class="fa-solid fa-stopwatch"></i> Büyük Lansmana Kalan Süre</h2>
+                <p class="section_sub">Yeni döneme heyecanla geri sayıyoruz</p>
+
+                <div class="countdown_box">
+                    <div class="timer_unit">
+                        <span class="timer_num" id="days">00</span>
+                        <span class="timer_label">GÜN</span>
+                    </div>
+                    <div class="timer_unit">
+                        <span class="timer_num" id="hours">00</span>
+                        <span class="timer_label">SAAT</span>
+                    </div>
+                    <div class="timer_unit">
+                        <span class="timer_num" id="minutes">00</span>
+                        <span class="timer_label">DAKİKA</span>
+                    </div>
+                    <div class="timer_unit">
+                        <span class="timer_num" id="seconds">00</span>
+                        <span class="timer_label">SANİYE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3: ZENGİN KURUMSAL VİZYON SLİDERİ -->
+        <section class="section_padding">
+            <h2 class="section_title reveal"><i class="fa-solid fa-images"></i> Şirket Yolculuğumuz</h2>
+            <p class="section_sub reveal">Geçmişten geleceğe değer katan projelerimiz</p>
+
+            <div class="story_slider_container reveal_zoom">
+                <button class="slider_btn_nav prev_btn" id="prev-slide" aria-label="Önceki Slayt"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="slider_btn_nav next_btn" id="next-slide" aria-label="Sonraki Slayt"><i class="fa-solid fa-chevron-right"></i></button>
+
+                <div class="story_track" id="story-track">
+                    <div class="story_slide">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" alt="Nexus Tower" class="story_img" loading="lazy">
+                        <div class="story_caption">2026 - Yeni Genel Merkez Binamız (Nexus Tower)</div>
+                    </div>
+                    <div class="story_slide">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1000&q=80" alt="Strateji Toplantısı" class="story_img" loading="lazy">
+                        <div class="story_caption">Küresel Yönetim Kurulu Strateji Toplantısı</div>
+                    </div>
+                    <div class="story_slide">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80" alt="Ödül Töreni" class="story_img" loading="lazy">
+                        <div class="story_caption">Yılın İnovasyon ve Liderlik Ödülü Töreni</div>
+                    </div>
+                    <div class="story_slide">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" alt="Ofis Alanları" class="story_img" loading="lazy">
+                        <div class="story_caption">Sürdürülebilir ve Yeşil Mimari Kampüsümüz</div>
+                    </div>
+                    <div class="story_slide">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80" alt="Teknoloji Zirvesi" class="story_img" loading="lazy">
+                        <div class="story_caption">Nexus Global Teknoloji Zirvesi Lansmanı</div>
+                    </div>
+                    <div class="story_slide">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="Takım Çalışması" class="story_img" loading="lazy">
+                        <div class="story_caption">Değer Üreten Dinamik Ekibimiz ve Başarı Anımız</div>
+                    </div>
+                    <div class="story_slide">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80" alt="Gala Gecesi" class="story_img" loading="lazy">
+                        <div class="story_caption">Geleneksel Yıl Sonu Gala ve Kutlama Gecesi</div>
+                    </div>
+                </div>
+
+                <!-- Slider Nokta Göstergeleri -->
+                <div class="slider_dots" id="slider-dots"></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4.1: İNTERAKTİF DİKEY PROGRAM ZAMAN ÇİZELGESİ -->
+        <section class="section_padding">
+            <h2 class="section_title reveal"><i class="fa-solid fa-clock-rotate-left"></i> İnteraktif Program Akışı</h2>
+            <p class="section_sub reveal">Lansman gecemizin detaylı saatlik akışı</p>
+
+            <div class="timeline_vertical_wrapper reveal">
+                <div class="timeline_line_bar"></div>
+
+                <div class="timeline_node">
+                    <div class="timeline_node_time">19:00</div>
+                    <div class="timeline_node_icon"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+                    <div class="timeline_node_card">
+                        <h4>Karşılama & VIP Kokteyl Girişi</h4>
+                        <p>Canlı çello dinletisi eşliğinde şampanya ve özel karşılama ikramları.</p>
+                    </div>
+                </div>
+
+                <div class="timeline_node">
+                    <div class="timeline_node_time">20:00</div>
+                    <div class="timeline_node_icon"><i class="fa-solid fa-bullhorn"></i></div>
+                    <div class="timeline_node_card">
+                        <h4>Yönetim Kurulu Başkanı Açılış Sunumu</h4>
+                        <p>Nexus Corp 2030 Vizyonu ve Yeni Genel Merkez Binası lansman gösterimi.</p>
+                    </div>
+                </div>
+
+                <div class="timeline_node">
+                    <div class="timeline_node_time">20:30</div>
+                    <div class="timeline_node_icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="timeline_node_card">
+                        <h4>Plaket & Başarı Ödülleri Töreni</h4>
+                        <p>Yılın iş ortakları ve stratejik paydaşlarımıza özel plaket takdimi.</p>
+                    </div>
+                </div>
+
+                <div class="timeline_node">
+                    <div class="timeline_node_time">21:15</div>
+                    <div class="timeline_node_icon"><i class="fa-solid fa-utensils"></i></div>
+                    <div class="timeline_node_card">
+                        <h4>Gala Yemeği & Senfoni Dinletisi</h4>
+                        <p>Michelin yıldızlı şeflerin hazırladığı akşam yemeği ve canlı orkestra.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4.2: PRESTİJLİ DETAY KARTLARI -->
+        <section class="section_padding">
+            <h2 class="section_title reveal"><i class="fa-solid fa-star"></i> Etkinlik Detayları</h2>
+            <p class="section_sub reveal">Lansmanımız hakkında bilmeniz gereken önemli bilgiler</p>
+
+            <div class="card_overlap_wrapper">
+                
+                <!-- Mekan Detayı -->
+                <div class="glass_card detail_card_box reveal_zoom">
+                    <div class="card_main_info">
+                        <i class="fa-solid fa-location-dot card_icon"></i>
+                        <h3 class="card_title">Etkinlik Alanı</h3>
+                        <p class="card_desc">
+                            <strong>Grand Hyatt Ballroom</strong><br>
+                            Harbiye, Taşkışla Cd. No:1, Şişli / İstanbul
+                        </p>
+                    </div>
+                    <button class="btn_gold_outline" id="open-transport-btn">
+                        <i class="fa-solid fa-route"></i> Yol Tarifi & Taksi
+                    </button>
+                </div>
+
+                <!-- Onur Konukları -->
+                <div class="glass_card detail_card_box reveal_zoom">
+                    <div class="card_main_info">
+                        <i class="fa-solid fa-microphone-lines card_icon"></i>
+                        <h3 class="card_title">Onur Konukları</h3>
+                        <p class="card_desc">
+                            <strong>Dr. Arda Yılmaz</strong> — Vizyoner Sunum<br>
+                            <strong>Selin Karadağ</strong> — İnovasyon
+                        </p>
+                    </div>
+                    <button class="btn_gold_outline" id="open-question-btn">
+                        <i class="fa-solid fa-circle-question"></i> Konuşmacıya Soru Sor
+                    </button>
+                </div>
+
+                <!-- Oturma Planı ve Salon Haritası -->
+                <div class="glass_card detail_card_box reveal_zoom">
+                    <div class="card_main_info">
+                        <i class="fa-solid fa-chair card_icon"></i>
+                        <h3 class="card_title">Salon & Oturma Planı</h3>
+                        <p class="card_desc">
+                            Balo salonu protokol düzeni, VIP masalar ve fuaye alanı kurgusu.
+                        </p>
+                    </div>
+                    <button class="btn_gold_outline" id="open-seating-btn">
+                        <i class="fa-solid fa-map"></i> Oturma Planı
+                    </button>
+                </div>
+
+                <!-- Kıyafet Kodu -->
+                <div class="glass_card detail_card_box reveal_zoom">
+                    <div class="card_main_info">
+                        <i class="fa-solid fa-user-tie card_icon"></i>
+                        <h3 class="card_title">Kıyafet Kodu</h3>
+                        <p class="card_desc">
+                            <strong>Black Tie / Business Formal</strong><br>
+                            Resmi ve şık akşam giyimi tercih edilmesi rica olunur.
+                        </p>
+                    </div>
+                    <span class="card_badge_tag"><i class="fa-solid fa-circle-info"></i> Resmi Protokol</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5: INTERAKTİF TEBRİK DUVARI -->
+        <section class="section_padding">
+            <div class="glass_card reveal_zoom" style="max-width:680px; margin:0 auto;">
+                <h2 class="section_title" style="font-size: clamp(1.6rem, 3.5vw, 2.2rem);"><i class="fa-solid fa-pen-nib"></i> Tebrik & Başarı Duvarı</h2>
+                <p class="section_sub" style="margin-bottom:25px;">Yeni dönem için başarı mesajlarınızı paylaşın</p>
+
+                <form class="wish_form" id="wish-form">
+                    <input type="text" class="form_input" id="wish-author" required placeholder="Adınız Soyadınız / Şirket Unvanınız">
+                    <textarea class="form_textarea" id="wish-text" rows="3" required placeholder="Yeni dönem başarı mesajınız..."></textarea>
+                    <button type="submit" class="btn_gold_filled">Mesajı Yayınla <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+
+                <div class="wishes_feed" id="wishes-feed">
+                    <div class="wish_bubble">
+                        <div class="wish_author">Eren & Demir Danışmanlık</div>
+                        <div class="wish_text">Nexus Corp ailesinin bu büyük atılımını tebrik eder, başarılarının katlanarak artmasını dileriz! 🚀📈</div>
+                    </div>
+                    <div class="wish_bubble">
+                        <div class="wish_author">Prof. Dr. Hakan Soylu</div>
+                        <div class="wish_text">Kurumsal vizyonu ve inovatif projeleriyle her zaman öncü. Yeni genel merkez açılışınız hayırlı olsun.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6: RSVP KATILIM TEYİT PANELİ -->
+        <section class="section_padding">
+            <div class="glass_card reveal_zoom" style="max-width:600px; margin:0 auto; border:2px solid var(--corporate-blue)">
+                <h2 class="section_title" style="font-size: clamp(1.6rem, 3.5vw, 2.2rem); color:var(--corporate-navy);"><i class="fa-solid fa-clipboard-check"></i> Katılım Durumu</h2>
+                <p class="section_sub" style="margin-bottom:25px;">Lütfen katılım durumunuzu en geç 10 Ekim'e kadar teyit ediniz.</p>
+                
+                <button class="btn_gold_filled" style="width:100%; font-size:1.1rem; padding:18px;" id="open-rsvp-btn">
+                    Katılım LCV Bildir <i class="fa-solid fa-envelope-open-text"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 7: ALT BİLGİ -->
+        <footer style="padding:50px 20px; text-align:center; color:var(--text-muted); font-size:0.85rem; letter-spacing:1px;">
+            <p>© 2026 NEXUS CORP. TÜM HAKLARI SAKLIDIR.</p>
+            <p style="margin-top:6px; font-weight:700; color:var(--corporate-navy);">PRESTIGE EVENT DESIGN</p>
+        </footer>
+    </main>
+
+    <!-- MODAL 1: RSVP LCV KATILIM MODALİ -->
+    <div class="modal_overlay" id="modal-overlay">
+        <div class="modal_content_card">
+            <button class="modal_close_btn" id="close-rsvp-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal_title">Lansman Katılım Formu</h3>
+            <p class="modal_desc">Talebinize göre servis veya menü seçimi belirtebilirsiniz.</p>
+
+            <form id="rsvp-form" style="display:flex; flex-direction:column; gap:16px; text-align:left;">
+                <div>
+                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--corporate-navy); margin-bottom:6px;">Katılımcı Adı Soyadı</label>
+                    <input type="text" id="rsvp-name" class="form_input" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--corporate-navy); margin-bottom:6px;">Şirket Adı & Unvan</label>
+                    <input type="text" id="rsvp-company" class="form_input" required placeholder="Örn: ABC Holding / Yönetim Kurulu Üyesi">
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--corporate-navy); margin-bottom:6px;">Katılım Durumu</label>
+                    <select class="form_input" style="height:50px; background:#fff;" required>
+                        <option value="katiliyorum">Memnuniyetle Katılıyorum</option>
+                        <option value="katilamiyorum">Maalesef Katılamıyorum</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--corporate-navy); margin-bottom:6px;">Özel Beslenme Tercihi</label>
+                    <select class="form_input" style="height:50px; background:#fff;">
+                        <option value="standart">Standart Menü</option>
+                        <option value="vejetaryen">Vejetaryen Menü</option>
+                        <option value="vegan">Vegan Menü</option>
+                        <option value="gluten-free">Glütensiz Menü</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn_gold_filled" style="margin-top:10px; width:100%; padding:15px;">Formu Gönder & VIP Kartımı Oluştur</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: BAŞARILI KATILIM & DİJİTAL VIP KART MODALİ -->
+    <div class="modal_overlay" id="success-modal-overlay">
+        <div class="modal_content_card rsvp_success_card">
+            <button class="modal_close_btn" id="close-success-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            <div class="success_badge_icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 class="modal_title" style="color:var(--corporate-navy);">Tebrikler!</h3>
+            <p class="success_card_subtitle">Başvurunuz Alındı & Dijital VIP Giriş Kartınız Hazırlandı</p>
+
+            <!-- DİJİTAL VIP GİRİŞ KARTI (PASSBOOK DESIGN) -->
+            <div class="vip_digital_pass_card" id="vip-pass-card">
+                <div class="pass_header">
+                    <span>NEXUS CORP VIP PASS</span>
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="pass_body">
+                    <h4 id="pass-guest-name">SAYIN AHMET YILMAZ</h4>
+                    <p id="pass-guest-company">ABC HOLDİNG</p>
+                    <div class="pass_qr_box">
+                        <i class="fa-solid fa-qrcode" style="font-size:3.5rem; color:var(--corporate-navy);"></i>
+                        <div>
+                            <span>GATE: A1 • VIP ZONE</span>
+                            <div style="font-size:0.75rem; opacity:0.8; margin-top:2px;">15 EKİM 2026 • 19:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn_gold_filled" id="print-pass-btn" style="width:100%; margin-top:15px; padding:14px; background:linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);">
+                <i class="fa-solid fa-download"></i> VIP Giriş Kartını İndir (.PNG)
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ULAŞIM VE TAKSİ ÇAĞIRMA MODALİ -->
+    <div class="modal_overlay" id="transport-modal-overlay">
+        <div class="modal_content_card">
+            <button class="modal_close_btn" id="close-transport-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal_title"><i class="fa-solid fa-map-location-dot"></i> Ulaşım & Navigasyon</h3>
+            <p class="modal_desc">Grand Hyatt Ballroom alanına kolay ulaşım seçenekleri</p>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <a href="https://maps.google.com/?q=Grand+Hyatt+Istanbul" target="_blank" rel="noopener" class="btn_gold_outline" style="justify-content:center;">
+                    <i class="fa-map-marked-alt fa-solid"></i> Google Maps İle Yol Tarifi
+                </a>
+                <a href="https://yandex.com.tr/harita/?text=Grand+Hyatt+Istanbul" target="_blank" rel="noopener" class="btn_gold_outline" style="justify-content:center;">
+                    <i class="fa-solid fa-compass"></i> Yandex Navigasyon Aç
+                </a>
+                <a href="https://uber.com" target="_blank" rel="noopener" class="btn_gold_filled" style="display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fa-solid fa-taxi"></i> Uber / Taksi İle Konuma Gel
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: KONUŞMACIYA SORU SOR MODALİ -->
+    <div class="modal_overlay" id="question-modal-overlay">
+        <div class="modal_content_card">
+            <button class="modal_close_btn" id="close-question-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal_title"><i class="fa-solid fa-comment-dots"></i> Konuşmacıya Soru İletin</h3>
+            <p class="modal_desc">Soru-cevap oturumunda iletilmek üzere sorunuzu yazabilirsiniz.</p>
+
+            <form id="question-form" style="display:flex; flex-direction:column; gap:14px; text-align:left;">
+                <input type="text" class="form_input" required placeholder="Adınız ve Şirketiniz">
+                <textarea class="form_textarea" rows="4" required placeholder="Konuşmacılara sormak istediğiniz soru..."></textarea>
+                <button type="submit" class="btn_gold_filled" style="padding:14px;">Soruyu Gönder <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: SALON VE OTURMA PLANI MODALİ -->
+    <div class="modal_overlay" id="seating-modal-overlay">
+        <div class="modal_content_card" style="max-width:650px;">
+            <button class="modal_close_btn" id="close-seating-btn" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal_title"><i class="fa-solid fa-chart-area"></i> Balo Salonu Kurgusu</h3>
+            <p class="modal_desc">Grand Hyatt Balo Salonu VIP & Protokol Düzeni</p>
+
+            <div class="seating_plan_visual">
+                <div class="stage_box">SAHNE & KEYNOTE SUNUM ALANI</div>
+                <div class="table_grid">
+                    <div class="table_node vip">VIP MASALAR</div>
+                    <div class="table_node">MASA 1-4 (HOLDİNG)</div>
+                    <div class="table_node">MASA 5-8 (BASIN)</div>
+                    <div class="table_node">MASA 9-12 (STRATEJİ)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. AYDINLIK DALGA KANVAS EFEKTİ
+        function initCorporateCanvas() {
+            const canvas = document.getElementById('corporate-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const circles = [];
+            const count = width < 768 ? 20 : 40;
+            for (let i = 0; i < count; i++) {
+                circles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 4 + 1,
+                    vx: (Math.random() - 0.5) * 0.8,
+                    vy: (Math.random() - 0.5) * 0.8,
+                    alpha: Math.random() * 0.4 + 0.1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                circles.forEach(c => {
+                    c.x += c.vx; c.y += c.vy;
+                    if (c.x < 0 || c.x > width) c.vx = -c.vx;
+                    if (c.y < 0 || c.y > height) c.vy = -c.vy;
+
+                    ctx.beginPath();
+                    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(0, 180, 216, ${c.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // 2. GERİ SAYIM SAYACI
+        function initCountdown() {
+            const targetDate = new Date('October 15, 2026 19:00:00').getTime();
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) return;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                const daysEl = document.getElementById('days');
+                const hoursEl = document.getElementById('hours');
+                const minutesEl = document.getElementById('minutes');
+                const secondsEl = document.getElementById('seconds');
+
+                if (daysEl) daysEl.innerText = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.innerText = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.innerText = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.innerText = String(seconds).padStart(2, '0');
+            }
+            update();
+            setInterval(update, 1000);
+        }
+
+        // 3. FOTOĞRAF SLİDERI (Touch/Swipe + Indicator Dots)
+        function initSlider() {
+            const track = document.getElementById('story-track');
+            const slides = document.querySelectorAll('.story_slide');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            const dotsContainer = document.getElementById('slider-dots');
+            if (!track || slides.length === 0) return;
+            
+            let index = 0;
+            let timer = null;
+
+            // Generate dots
+            if (dotsContainer) {
+                dotsContainer.innerHTML = '';
+                slides.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.className = `slider_dot ${i === 0 ? 'active' : ''}`;
+                    dot.addEventListener('click', () => {
+                        goToSlide(i);
+                        resetAutoPlay();
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            function updateDots() {
+                if (!dotsContainer) return;
+                const dots = dotsContainer.querySelectorAll('.slider_dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+
+            function goToSlide(i) {
+                index = (i + slides.length) % slides.length;
+                track.style.transform = `translateX(-${index * 100}%)`;
+                updateDots();
+            }
+
+            function resetAutoPlay() {
+                clearInterval(timer);
+                timer = setInterval(() => goToSlide(index + 1), 5000);
+            }
+
+            if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(index + 1); resetAutoPlay(); });
+            if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(index - 1); resetAutoPlay(); });
+
+            // Mobil Touch Swipe Desteği
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            track.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            track.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 40) {
+                    goToSlide(index + 1);
+                    resetAutoPlay();
+                } else if (touchEndX - touchStartX > 40) {
+                    goToSlide(index - 1);
+                    resetAutoPlay();
+                }
+            }, { passive: true });
+
+            resetAutoPlay();
+        }
+
+        // 4. CANLI MESAJ DUVARI
+        function initGuestbook() {
+            const form = document.getElementById('wish-form');
+            const feed = document.getElementById('wishes-feed');
+            if (!form || !feed) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const authorInput = document.getElementById('wish-author');
+                const textInput = document.getElementById('wish-text');
+                const author = authorInput.value.trim();
+                const text = textInput.value.trim();
+
+                if (author && text) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'wish_bubble';
+                    bubble.innerHTML = `<div class="wish_author">${escapeHtml(author)}</div><div class="wish_text">${escapeHtml(text)}</div>`;
+                    feed.prepend(bubble);
+
+                    form.reset();
+                    triggerConfetti();
+                }
+            });
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+            });
+        }
+
+        // 5. MAVİ-GOLD KONFETİ PATLAMASI
+        function triggerConfetti() {
+            const canvas = document.createElement('canvas');
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0'; canvas.style.left = '0';
+            canvas.style.width = '100vw'; canvas.style.height = '100vh';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '999999';
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#0077b6', '#00b4d8', '#fdfbf7', '#ffd700', '#03045e'];
+
+            for (let i = 0; i < 75; i++) {
+                particles.push({
+                    x: canvas.width / 2, y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: (Math.random() - 0.7) * 20,
+                    size: Math.random() * 5 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+                particles.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.alpha -= 0.015;
+                    if (p.alpha > 0) {
+                        active = true;
+                        ctx.globalAlpha = p.alpha;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                if (active) requestAnimationFrame(animate);
+                else canvas.remove();
+            }
+            animate();
+        }
+
+        // 6. SCROLL REVEAL ANİMASYONLARI
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll('.reveal, .reveal_left, .reveal_right, .reveal_zoom, .reveal_flip, .reveal_from_behind').forEach(el => observer.observe(el));
+        }
+
+        // VIP Pass kartını PNG olarak görsel indiricisi
+        function downloadVipPass() {
+            const name = document.getElementById('pass-guest-name').innerText;
+            const company = document.getElementById('pass-guest-company').innerText;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 600;
+            canvas.height = 360;
+            const ctx = canvas.getContext('2d');
+
+            // Arka plan gradyanı
+            const grad = ctx.createLinearGradient(0, 0, 600, 360);
+            grad.addColorStop(0, '#03045e');
+            grad.addColorStop(1, '#00173d');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, 600, 360, 20);
+            ctx.fill();
+
+            // Altın Çerçeve
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // Başlık
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 16px "Montserrat", sans-serif';
+            ctx.fillText('NEXUS CORP VIP PASS', 30, 45);
+
+            ctx.fillStyle = '#00b4d8';
+            ctx.font = '14px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('LANSMAN & GALAYE ÖZEL GİRİŞ KARTI', 30, 70);
+
+            // Çizgi
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(30, 90); ctx.lineTo(570, 90);
+            ctx.stroke();
+
+            // Konuk Bilgisi
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 22px "Montserrat", sans-serif';
+            ctx.fillText(name, 30, 140);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '16px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(company, 30, 170);
+
+            // Detay kutusu
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(30, 200, 540, 120, 12);
+            ctx.fill();
+
+            ctx.fillStyle = '#03045e';
+            ctx.font = 'bold 18px "Montserrat", sans-serif';
+            ctx.fillText('GATE: A1 • VIP ZONE', 50, 245);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = '14px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('15 EKİM 2026 • SAAT 19:00 • GRAND HYATT BALLROOM', 50, 280);
+
+            // İndirme Bağlantısı
+            const link = document.createElement('a');
+            link.download = `NEXUS_VIP_PASS_${name.replace(/\s+/g, '_')}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 7. EVENT LISTENERS VE MODALLAR
+        document.addEventListener('DOMContentLoaded', () => {
+            initCorporateCanvas();
+            initCountdown();
+            initSlider();
+            initGuestbook();
+            initScrollReveal();
+
+            const audioControl = document.getElementById('audio-control');
+            const bgAudio = document.getElementById('bg-audio');
+            const invitationOpener = document.getElementById('invitation-opener');
+
+            invitationOpener.addEventListener('change', () => {
+                if (invitationOpener.checked) {
+                    document.body.classList.add('envelope-opened');
+                    if (bgAudio) {
+                        bgAudio.muted = false;
+                        bgAudio.play().then(() => audioControl.classList.add('audio_playing')).catch(() => {});
+                    }
+                }
+            });
+
+            audioControl.addEventListener('click', () => {
+                if (bgAudio.paused) {
+                    bgAudio.play();
+                    audioControl.classList.add('audio_playing');
+                } else {
+                    bgAudio.pause();
+                    audioControl.classList.remove('audio_playing');
+                }
+            });
+
+            // Modal yönetimi için genel fonksiyonlar
+            function openModal(modal) {
+                if (!modal) return;
+                modal.classList.add('active');
+                document.body.classList.add('modal-open');
+            }
+
+            function closeModal(modal) {
+                if (!modal) return;
+                modal.classList.remove('active');
+                document.body.classList.remove('modal-open');
+            }
+
+            // Backdrop tıklaması ile modal kapatma
+            document.querySelectorAll('.modal_overlay').forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                        closeModal(overlay);
+                    }
+                });
+            });
+
+            // LCV Modal
+            const openRsvpBtn = document.getElementById('open-rsvp-btn');
+            const closeRsvpBtn = document.getElementById('close-rsvp-btn');
+            const modalOverlay = document.getElementById('modal-overlay');
+
+            const rsvpForm = document.getElementById('rsvp-form');
+            const successModalOverlay = document.getElementById('success-modal-overlay');
+            const closeSuccessBtn = document.getElementById('close-success-btn');
+            const printPassBtn = document.getElementById('print-pass-btn');
+
+            if (openRsvpBtn) openRsvpBtn.addEventListener('click', () => openModal(modalOverlay));
+            if (closeRsvpBtn) closeRsvpBtn.addEventListener('click', () => closeModal(modalOverlay));
+
+            if (rsvpForm) {
+                rsvpForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('rsvp-name').value.trim();
+                    const company = document.getElementById('rsvp-company').value.trim();
+
+                    if (name) document.getElementById('pass-guest-name').innerText = `SAYIN ${name.toUpperCase()}`;
+                    if (company) document.getElementById('pass-guest-company').innerText = company.toUpperCase();
+
+                    closeModal(modalOverlay);
+                    openModal(successModalOverlay);
+                    triggerConfetti();
+                    rsvpForm.reset();
+                });
+            }
+
+            if (closeSuccessBtn) closeSuccessBtn.addEventListener('click', () => closeModal(successModalOverlay));
+            if (printPassBtn) {
+                printPassBtn.addEventListener('click', () => {
+                    downloadVipPass();
+                });
+            }
+
+            // Ulaşım Modal
+            const openTransportBtn = document.getElementById('open-transport-btn');
+            const transportModal = document.getElementById('transport-modal-overlay');
+            const closeTransportBtn = document.getElementById('close-transport-btn');
+
+            if (openTransportBtn) openTransportBtn.addEventListener('click', () => openModal(transportModal));
+            if (closeTransportBtn) closeTransportBtn.addEventListener('click', () => closeModal(transportModal));
+
+            // Soru Sor Modal
+            const openQuestionBtn = document.getElementById('open-question-btn');
+            const questionModal = document.getElementById('question-modal-overlay');
+            const closeQuestionBtn = document.getElementById('close-question-btn');
+            const questionForm = document.getElementById('question-form');
+
+            if (openQuestionBtn) openQuestionBtn.addEventListener('click', () => openModal(questionModal));
+            if (closeQuestionBtn) closeQuestionBtn.addEventListener('click', () => closeModal(questionModal));
+            if (questionForm) {
+                questionForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Sorunuz yönetim ekibimize başarıyla iletildi. Teşekkür ederiz!');
+                    closeModal(questionModal);
+                    questionForm.reset();
+                });
+            }
+
+            // Oturma Planı Modal
+            const openSeatingBtn = document.getElementById('open-seating-btn');
+            const seatingModal = document.getElementById('seating-modal-overlay');
+            const closeSeatingBtn = document.getElementById('close-seating-btn');
+
+            if (openSeatingBtn) openSeatingBtn.addEventListener('click', () => openModal(seatingModal));
+            if (closeSeatingBtn) closeSeatingBtn.addEventListener('click', () => closeModal(seatingModal));
+        });
+    </script>
+</body>
+</html>
+

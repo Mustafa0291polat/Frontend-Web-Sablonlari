@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<!-- 
+  =========================================
+  GRAND OLIVE HOTEL - ANA SAYFA (index.html)
+  =========================================
+  Bu sayfa otelin ana giriş sayfasıdır. 
+  Sıfır JavaScript ve saf HTML/CSS yapısına sahiptir.
+  Çoklu sayfa (Multi-Page) bağlantılarıyla diğer sayfalara yönlendirme yapar.
+-->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grand Olive Hotel - Lüks ve konforun buluştuğu nokta" />
+    <meta name="keywords" content="Grand Olive Hotel, 5 yıldızlı otel, konaklama, lüks otel, spa, toplantı salonu" />
+    <title>Grand Olive Hotel | Ana Sayfa</title>
+
+    <!-- Google Web Fonts (Montserrat ve Caveat Yazı Tipleri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Simgeleri ve FontAwesome İkon Seti (CDN Bağlantıları) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS Stil Dosyası Bağlantısı -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="index">
+    <!-- PRELOADER (Sayfa Yüklenme Geçişi - Pure CSS) -->
+    <div id="preloader">
+        <div class="preloader_content">
+            <svg class="logo_svg" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg" style="height: 60px;">
+                <g transform="translate(10, 8)" fill="none" stroke="#ebd7b2" stroke-width="2">
+                    <path d="M 20 10 C 25 5, 35 5, 40 10 C 45 15, 45 25, 40 30 C 35 35, 25 35, 20 30 C 15 25, 15 15, 20 10 Z" stroke="#ebd7b2" stroke-width="1.5" />
+                    <path d="M 20 10 C 15 20, 20 30, 30 30" stroke="#ebd7b2" />
+                    <path d="M 30 10 Q 38 8 36 16 Q 30 14 30 10 Z" fill="#ebd7b2" />
+                    <path d="M 18 18 Q 10 16 12 24 Q 18 22 18 18 Z" fill="#ebd7b2" />
+                    <path d="M 35 22 Q 42 25 40 32 Q 33 29 35 22 Z" fill="#ebd7b2" />
+                    <circle cx="28" cy="20" r="3" fill="#ffffff" />
+                </g>
+                <text x="75" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="20" fill="#ffffff" letter-spacing="2">GRAND OLIVE</text>
+                <text x="75" y="44" font-family="'Montserrat', sans-serif" font-weight="400" font-size="10" fill="#ebd7b2" letter-spacing="5">H O T E L</text>
+            </svg>
+            <div class="loader_circle"></div>
+        </div>
+    </div>
+
+    <!-- Sayfa Başı Çapa Noktası (Yukarı Çık butonu için referans) -->
+    <div id="page-top"></div>
+
+    <!-- 
+      CSS CHECKBOX HACK GİRİŞLERİ
+      ---------------------------
+      Bu checkbox elemanları CSS üzerinden yan menüyü açıp kapamak ve 
+      çerez uyarısını kapatmak için kullanılır. Ekranda görünmezler.
+    -->
+    <input type="checkbox" id="side-menu-toggle" class="side_menu_toggle_checkbox">
+    <input type="checkbox" id="cookie-toggle" class="cookie_toggle_checkbox">
+
+    <!-- SABİT MENÜ ALANI (Header) -->
+    <header class="fixed_header">
+        <!-- Dil Seçimi Üst Bandı (Sadece Masaüstünde görünür) -->
+        <div class="top_menu">
+            <div class="container">
+                <div class="top_menu_right">
+                    <div class="styled-select lang-selector">
+                        <select class="lang-select">
+                            <option value="tr" selected>Türkçe</option>
+                            <option value="en">English</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana Menü Navigasyon Bandı -->
+        <div class="nav_container">
+            <div class="container navbar_flex">
+                <!-- Özel Tasarım SVG Logo -->
+                <a href="index.html" class="logo">
+                    <svg class="logo_svg" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Zeytin Dalı ve Taç Vektörü -->
+                        <g transform="translate(10, 8)" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M 20 10 C 25 5, 35 5, 40 10 C 45 15, 45 25, 40 30 C 35 35, 25 35, 20 30 C 15 25, 15 15, 20 10 Z" stroke="#ebd7b2" stroke-width="1.5" />
+                            <path d="M 20 10 C 15 20, 20 30, 30 30" stroke="#ebd7b2" />
+                            <path d="M 30 10 Q 38 8 36 16 Q 30 14 30 10 Z" fill="#444e23" />
+                            <path d="M 18 18 Q 10 16 12 24 Q 18 22 18 18 Z" fill="#444e23" />
+                            <path d="M 35 22 Q 42 25 40 32 Q 33 29 35 22 Z" fill="#444e23" />
+                            <circle cx="28" cy="20" r="3" fill="#ebd7b2" />
+                        </g>
+                        <!-- Otel İsmi -->
+                        <text x="75" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="20" fill="currentColor" letter-spacing="2">GRAND OLIVE</text>
+                        <text x="75" y="44" font-family="'Montserrat', sans-serif" font-weight="400" font-size="10" fill="#ebd7b2" letter-spacing="5">H O T E L</text>
+                    </svg>
+                </a>
+
+                <!-- Menü Bağlantıları -->
+                <nav id="mainNav" class="main_navigation">
+                    <ul class="nav_list">
+                        <li><a href="index.html" class="nav_link active">Ana Sayfa</a></li>
+                        <!-- Açılır Odalar Menüsü -->
+                        <li class="submenu">
+                            <a href="odalar.html" class="nav_link">Odalar <i class="bi bi-chevron-down"></i></a>
+                            <ul class="dropdown_menu">
+                                <li><a href="odalar.html">Standart Suit Oda</a></li>
+                                <li><a href="odalar.html">Deluxe Suit Oda</a></li>
+                                <li><a href="odalar.html">Deluxe Corner Suite</a></li>
+                                <li><a href="odalar.html">Deluxe Twin Oda</a></li>
+                                <li><a href="odalar.html">Deluxe Oda</a></li>
+                                <li><a href="odalar.html">Standart Twin Oda</a></li>
+                                <li><a href="odalar.html">Standart Corner</a></li>
+                                <li><a href="odalar.html">Standart FB Oda</a></li>
+                            </ul>
+                        </li>
+                        <!-- Açılır Olanaklar Menüsü -->
+                        <li class="submenu">
+                            <a href="imkanlar.html" class="nav_link">İmkanlarımız <i class="bi bi-chevron-down"></i></a>
+                            <ul class="dropdown_menu">
+                                <li><a href="imkanlar.html#spa-section">Naias Spa</a></li>
+                                <li><a href="imkanlar.html#meetings-section">Toplantı ve Davetler</a></li>
+                                <li><a href="imkanlar.html#restaurant-section">Restaurant & Bar</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="iletisim.html" class="nav_link">Bize Ulaşın</a></li>
+                        <li><a href="iletisim.html" class="btn_book">Rezerve Edin</a></li>
+                        
+                        <!-- Hamburger Aç/Kapa Butonu (Buradaki label, checkbox-toggle'ı tetikler) -->
+                        <li>
+                            <label for="side-menu-toggle" class="hamburger_btn">
+                                <span class="hamburger_box">
+                                    <span class="hamburger_inner"></span>
+                                </span>
+                            </label>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- SAĞDAN AÇILAN YAN PANEL MENÜ (Side Panel Menu) -->
+    <div id="side_panel" class="panel_menu">
+        <!-- Arka koyu şeffaf perdeye tıklayınca kapanması için label olarak tanımladık -->
+        <label for="side-menu-toggle" class="panel_overlay"></label>
+        <div class="panel_content">
+            <!-- Çarpı kapatma butonu -->
+            <label for="side-menu-toggle" class="panel_close_btn"><i class="bi bi-x"></i></label>
+            <div class="panel_content_wrapper">
+                <div class="panel_logo">
+                    <svg class="logo_svg" viewBox="0 0 280 60" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(10, 8)" fill="none" stroke="#ffffff" stroke-width="2">
+                            <path d="M 20 10 C 25 5, 35 5, 40 10 C 45 15, 45 25, 40 30 C 35 35, 25 35, 20 30 C 15 25, 15 15, 20 10 Z" stroke="#ebd7b2" stroke-width="1.5" />
+                            <path d="M 20 10 C 15 20, 20 30, 30 30" stroke="#ebd7b2" />
+                            <path d="M 30 10 Q 38 8 36 16 Q 30 14 30 10 Z" fill="#ebd7b2" />
+                            <path d="M 18 18 Q 10 16 12 24 Q 18 22 18 18 Z" fill="#ebd7b2" />
+                            <path d="M 35 22 Q 42 25 40 32 Q 33 29 35 22 Z" fill="#ebd7b2" />
+                            <circle cx="28" cy="20" r="3" fill="#ffffff" />
+                        </g>
+                        <text x="75" y="28" font-family="'Montserrat', sans-serif" font-weight="700" font-size="20" fill="#ffffff" letter-spacing="2">GRAND OLIVE</text>
+                        <text x="75" y="44" font-family="'Montserrat', sans-serif" font-weight="400" font-size="10" fill="#ebd7b2" letter-spacing="5">H O T E L</text>
+                    </svg>
+                </div>
+
+                <!-- Yan Menü Linkleri (Görsel Önizlemeli) -->
+                <nav class="panel_navigation_links">
+                    <ul>
+                        <li>
+                            <div class="menu_item_wrap">
+                                <a href="index.html" class="panel_link">Anasayfa</a>
+                                <div class="panel_item_img">
+                                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80" alt="Anasayfa">
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_item_wrap">
+                                <a href="index.html#about-section" class="panel_link">Hakkımızda</a>
+                                <div class="panel_item_img">
+                                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4db85b?auto=format&fit=crop&w=400&q=80" alt="Hakkımızda">
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_item_wrap">
+                                <a href="odalar.html" class="panel_link">Odalar</a>
+                                <div class="panel_item_img">
+                                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=80" alt="Odalar">
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_item_wrap">
+                                <a href="imkanlar.html#meetings-section" class="panel_link">Toplantı Salonlarımız</a>
+                                <div class="panel_item_img">
+                                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Toplantı">
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_item_wrap">
+                                <a href="imkanlar.html#restaurant-section" class="panel_link">Restaurant</a>
+                                <div class="panel_item_img">
+                                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80" alt="Restaurant">
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="menu_item_wrap">
+                                <a href="imkanlar.html#spa-section" class="panel_link">Naias Spa</a>
+                                <div class="panel_item_img">
+                                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" alt="Spa">
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Yan Menü İletişim Detayları -->
+                <div class="panel_details">
+                    <div class="panel_info_col">
+                        <h5>Adres</h5>
+                        <p>Akyol, Atatürk Blv. No:34, 27010 Şahinbey/Gaziantep</p>
+                    </div>
+                    <div class="panel_info_col">
+                        <h5>Bize Ulaşın</h5>
+                        <ul class="contacts_list">
+                            <li><a href="tel:03422204323"><i class="bi bi-telephone"></i> 0 (342) 220 43 23</a></li>
+                            <li><a href="mailto:info@grandolivehotel.com.tr"><i class="bi bi-envelope"></i> info@grandolivehotel.com.tr</a></li>
+                        </ul>
+                        <div class="panel_socials">
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-whatsapp"></i></a>
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAYFA İÇERİĞİ -->
+    <main>
+        <!-- GÖRSELLİ GİRİŞ EKRANI (Hero Section) -->
+        <section class="hero_section">
+            <div class="hero_image_bg">
+                <!-- Yüksek çözünürlüklü premium otel görseli arka plan olarak ayarlandı -->
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80" alt="Grand Olive Hotel" class="hero_bg_img">
+                <div class="hero_overlay"></div>
+            </div>
+            
+            <div class="hero_content">
+                <div class="container text-center">
+                    <small class="hero_subtitle">Grand Olive Hotel</small>
+                    <h1 class="hero_title">Benzersiz Konfor ve Lüks Deneyimi</h1>
+                    <p class="hero_desc">Şehrin kalbinde, tarihin ve modern mimarinin mükemmel uyumuyla tasarlanmış seçkin bir konaklama dünyası.</p>
+                    <a href="#about-section" class="btn_hero_explore">Keşfedin</a>
+                </div>
+            </div>
+
+            <!-- Aşağı Kaydır Animasyonlu Simge -->
+            <div class="scroll_indicator">
+                <a href="#about-section" class="btn_scroll">
+                    <span class="mouse_wheel"></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- HAKKIMIZDA BÖLÜMÜ -->
+        <section id="about-section" class="about_section section_padding">
+            <div class="container">
+                <div class="about_grid">
+                    <!-- Sol Sütun: Metin ve Açıklamalar -->
+                    <div class="about_intro">
+                        <div class="section_title">
+                            <small>Hakkımızda</small>
+                            <h3>Lüks ve konforun mükemmel uyumunu sunan, şehrin kalbinde yer alan prestijli bir konaklama noktası.</h3>
+                        </div>
+                        <p class="lead_text">
+                            Türkiye iç turizminin ve sanayinin yükselen yıldızı Gaziantep’in tam merkezinde; iş, turizm ve eğlence amaçlı konaklamalarınız için benzersiz kalite anlayışı ile hizmet veren; şehrin ve bölgenin ilk 5 yıldızlı oteli ve en heyecan verici mekanlarından biri olan Grand Olive Hotel; ayrıcalıklı bir dünyaya sizi de bekliyor.
+                        </p>
+                        <p class="body_text">
+                            Açıldığı günden bu yana hep yenilikçi bir çizgi izleyen Grand Olive Hotel, hizmet kalite çıtasını her zaman en üst seviyede tutmuş, misafirlerin beklenti ve ihtiyaçlarını yakından takip etmiştir. Otele girdiğiniz andan itibaren kendinizi güler yüzlü servis anlayışı ve özel hissettiren sıcak atmosfer ile sarmalanmış bulacaksınız. Toplam 186 adet standart, deluxe ve süit misafir odası; en üst düzey teknoloji ve altyapı imkânlarıyla donatılmış 9 adet toplantı salonu, 2 adet gurme restoranı ve yenileyici sağlık kulübü ile günümüzün seçkin seyahat edenlerine maksimum konfor sağlamaktadır.
+                        </p>
+                        <p class="signature"><em>Grand Olive Hotel</em></p>
+                    </div>
+
+                    <!-- Sağ Sütun: Üst Üste Binen Resimler -->
+                    <div class="about_images">
+                        <div class="parallax_image_wrap">
+                            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Grand Olive Lobby" class="main_img img_rounded">
+                            <div class="overlapping_img_box">
+                                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400&q=80" alt="Grand Olive Room Interior" class="sub_img img_rounded">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ODALAR BÖLÜMÜ (Önizleme Karuseli) -->
+        <section class="rooms_section section_padding bg_gray">
+            <div class="container">
+                <div class="section_title row_header">
+                    <div>
+                        <small>Grand Olive Hotel</small>
+                        <h2>Seçkin Odalarımız</h2>
+                    </div>
+                    <a href="odalar.html" class="btn_outline">Tüm Odaları Gör</a>
+                </div>
+
+                <!-- Kaydırılabilir CSS Karuseli -->
+                <div class="rooms_carousel_container">
+                    <div class="rooms_carousel">
+                        <!-- Oda Kartı 1 -->
+                        <div class="room_card">
+                            <a href="odalar.html" class="room_link">
+                                <div class="room_img_wrapper">
+                                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=500&q=80" alt="Standart Suit Oda">
+                                    <div class="room_overlay"></div>
+                                    <div class="room_info">
+                                        <h3>Standart Suit Oda</h3>
+                                        <span class="btn_view_details">İncele <i class="bi bi-chevron-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- Oda Kartı 2 -->
+                        <div class="room_card">
+                            <a href="odalar.html" class="room_link">
+                                <div class="room_img_wrapper">
+                                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80" alt="Delux Suit Oda">
+                                    <div class="room_overlay"></div>
+                                    <div class="room_info">
+                                        <h3>Delux Suit Oda</h3>
+                                        <span class="btn_view_details">İncele <i class="bi bi-chevron-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- Oda Kartı 3 -->
+                        <div class="room_card">
+                            <a href="odalar.html" class="room_link">
+                                <div class="room_img_wrapper">
+                                    <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=500&q=80" alt="Deluxe Corner Suite">
+                                    <div class="room_overlay"></div>
+                                    <div class="room_info">
+                                        <h3>Deluxe Corner Suite</h3>
+                                        <span class="btn_view_details">İncele <i class="bi bi-chevron-right"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AKAN YAZI ŞERİDİ (Marquee) -->
+        <section class="marquee_section">
+            <div class="marquee_track">
+                <div class="marquee_content">
+                    <span>Rahatlayın • Lüks Tatilin Tadını Çıkarın • Seyahat Edin • Deneyimi Keşfedin • Rahatlayın • Lüks Tatilin Tadını Çıkarın • Seyahat Edin • Deneyimi Keşfedin • </span>
+                    <span>Rahatlayın • Lüks Tatilin Tadını Çıkarın • Seyahat Edin • Deneyimi Keşfedin • Rahatlayın • Lüks Tatilin Tadını Çıkarın • Seyahat Edin • Deneyimi Keşfedin • </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- OLANAKLAR BÖLÜMÜ (Önizleme) -->
+        <section class="amenities_section section_padding bg_white">
+            <div class="container">
+                <div class="section_title text-center">
+                    <small>Olanaklar & İmkanlar</small>
+                    <h2>Keyif ve Rahatlama Alanları</h2>
+                </div>
+
+                <!-- Olanak 1: Restoran (Resim solda, metin sağda) -->
+                <div class="facility_row align-items-center">
+                    <div class="facility_img_col">
+                        <div class="pinned_img_container">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Olive Restaurant & Bar" class="img_rounded">
+                        </div>
+                    </div>
+                    <div class="facility_text_col">
+                        <div class="section_title">
+                            <small>Olanaklar & İmkanlar</small>
+                            <h3>Olive Restaurant & Bar</h3>
+                            <p class="facility_desc">
+                                Dünya mutfağının ve yöresel lezzetlerin usta şefler tarafından modern dokunuşlarla harmanlandığı, seçkin ambiyansısıyla göz dolduran gurme restoranımız. Akşam yemeklerinizi unutulmaz bir lezzet şölenine dönüştürüyoruz.
+                            </p>
+                            <a href="imkanlar.html#restaurant-section" class="btn_text">Keşfedin <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Olanak 2: Spa (Resim sağda, metin solda - reverse_row sınıfıyla yapılır) -->
+                <div class="facility_row align-items-center reverse_row">
+                    <div class="facility_img_col">
+                        <div class="pinned_img_container">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Aromaterapi Masajı" class="img_rounded">
+                        </div>
+                    </div>
+                    <div class="facility_text_col">
+                        <div class="section_title">
+                            <small>Olanaklar & İmkanlar</small>
+                            <h3>Aromaterapi Masajı</h3>
+                            <p class="facility_desc">
+                                Bedeninizde deniz dalgaları etkisi bırakan, akıcı ve son derece rahatlatıcı dokunuşlar. Bedeninizi ve zihninizi dengelemek için, Naias Spa'nın özel doğal esansiyel masaj yağı karışımlarıyla size özel bir ritüel sunuyoruz.
+                            </p>
+                            <a href="imkanlar.html#spa-section" class="btn_text">Keşfedin <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MİSAFİR YORUMLARI (Parallax Arka Planlı CSS Slayt) -->
+        <section class="testimonials_section">
+            <div class="testimonials_bg" style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80');">
+                <div class="testimonials_overlay"></div>
+            </div>
+            
+            <div class="container testimonials_content text-center">
+                <small class="white_subtitle">Referanslar</small>
+                <h2 class="white_title">Misafir Yorumları</h2>
+
+                <div class="testimonial_carousel">
+                    <!-- Slayt 1 (Otomatik geçiş animasyonludur) -->
+                    <div class="testimonial_slide">
+                        <div class="avatar_box">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Guest" class="avatar">
+                            <h4>Ceyda U.</h4>
+                        </div>
+                        <p class="comment_text">
+                            "Her zamanki gibi her şey çok güzeldi. Gaziantep’te başka bir yerde kalmamak gerek. Tüm çalışanlar güler yüzlü ve nazik, yemekler enfes, otelin ilgisi ve kalitesi en üst düzeyde."
+                        </p>
+                    </div>
+                    <!-- Slayt 2 -->
+                    <div class="testimonial_slide">
+                        <div class="avatar_box">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Guest" class="avatar">
+                            <h4>Zeki D. P.</h4>
+                        </div>
+                        <p class="comment_text">
+                            "Otel merkezi konumda, odaları hoş ve temiz fakat en can alıcı nokta spa bölümünün kalitesi ve kibarlığıydı. Kapanışa yakın bir saatte gitmemize rağmen şahane bir hizmet sundular."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REZERVASYON ÇAĞRI BANT ALANI (CTA) -->
+        <section class="booking_section section_padding bg_gray">
+            <div class="container">
+                <div class="booking_row">
+                    <div class="booking_text">
+                        <div class="section_title">
+                            <small>Grand Olive Hotel</small>
+                            <h2>Size En Uygun Odayı Kontrol Edin</h2>
+                        </div>
+                        <p class="booking_desc">Ayrıcalıklı fiyatlar ve özel konaklama seçenekleri için bizimle iletişime geçebilir ya da anında rezervasyon yapabilirsiniz.</p>
+                        <div class="booking_phone">
+                            <a href="tel:03422204323">
+                                <i class="bi bi-telephone"></i>
+                                <div>
+                                    <span>Bilgi ve Rezervasyon için</span>
+                                    <strong>0 (342) 220 43 23</strong>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="booking_action">
+                        <a href="iletisim.html" class="btn_book_now">Hemen Rezerve Edin</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SAYFA ALTI BÖLÜMÜ (Footer) -->
+    <footer id="contact-section">
+        <!-- Arka plan görsel ve filtreleri -->
+        <div class="footer_bg">
+            <div class="footer_overlay"></div>
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" alt="Footer Background" class="footer_bg_img">
+        </div>
+        
+        <div class="container footer_content">
+            <div class="footer_grid">
+                <!-- Sütun 1: İletişim Bilgileri -->
+                <div class="footer_col">
+                    <h5>Bize Ulaşın</h5>
+                    <p class="footer_addr">Akyol, Atatürk Blv. No:34, 27010 Şahinbey/Gaziantep</p>
+                    <ul class="footer_contact_links">
+                        <li><strong>E-posta:</strong> <a href="mailto:info@grandolivehotel.com.tr">info@grandolivehotel.com.tr</a></li>
+                        <li><strong>Telefon:</strong> <a href="tel:03422204323">0 (342) 220 43 23</a></li>
+                    </ul>
+                    <div class="footer_socials">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+
+                <!-- Sütun 2: Politikalar -->
+                <div class="footer_col">
+                    <h5>Şartlar & Koşullar</h5>
+                    <ul class="footer_links_list">
+                        <li><a href="#">Grand Olive Bisiklet Dostu İşletme Politikası</a></li>
+                        <li><a href="#">Sürdürülebilirlik Politikası</a></li>
+                        <li><a href="#">Sürdürülebilirlik Raporu</a></li>
+                        <li><a href="#">Özel İhtiyaçları Olan Kişilere Erişim</a></li>
+                        <li><a href="#">Çerez Politikası</a></li>
+                        <li><a href="#">Kamera Kayıtlarına İlişkin KVKK Metni</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 3: Hızlı Navigasyon -->
+                <div class="footer_col">
+                    <h5>Keşfedin</h5>
+                    <ul class="footer_links_list grid_links">
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="index.html#about-section">Kurumsal</a></li>
+                        <li><a href="imkanlar.html#restaurant-section">Restaurant</a></li>
+                        <li><a href="odalar.html">Odalar</a></li>
+                        <li><a href="imkanlar.html#spa-section">Spa</a></li>
+                        <li><a href="index.html#about-section">Hakkımızda</a></li>
+                        <li><a href="iletisim.html">Rezervasyon</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sütun 4: E-Bülten Kayıt -->
+                <div class="footer_col">
+                    <h5>E-Bülten</h5>
+                    <p class="newsletter_text">Spam içermeden en güncel kampanya ve promosyonlardan haberdar olun. İstediğiniz an iptal edebilirsiniz.</p>
+                    <form class="newsletter_form" onsubmit="event.preventDefault(); alert('Bültene kaydınız yapılmıştır!');">
+                        <div class="form_group">
+                            <input type="email" placeholder="E-Posta Adresiniz" required>
+                            <button type="submit" aria-label="Abone Ol"><i class="bi bi-send"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer_bottom">
+            <div class="container footer_bottom_flex">
+                <p>&copy; 2026 Grand Olive Hotel - Tüm Hakları Saklıdır.</p>
+                <p>Designed with elegance</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hızlı Yukarı Çık Butonu -->
+    <a href="#page-top" id="back_to_top" class="back_to_top"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- ÇEREZ ONAY BARI (Kabul edince gizlenir - CSS Checkbox hack) -->
+    <div id="cookie_bar" class="cookie_bar">
+        <div class="cookie_content">
+            <p>Deneyiminizi geliştirmek ve tercihlerinizi izlemek adına çerezleri kullanıyoruz. <a href="#">Gizlilik ve Çerez Politikası</a></p>
+            <!-- Label elemanı, en üstteki cookie-toggle checkbox'ını tetikler ve çubuğu kapatır -->
+            <label for="cookie-toggle" class="btn_cookie_accept">Kabul Ediyorum</label>
+        </div>
+    </div>
+</body>
+</html>

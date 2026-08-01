@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nlk Premium Emlak Danışmanlığı</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--Profesyonel Google Font (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOP BAR (Menü Üstü Bilgi Çubuğu ve Dil Seçici) -->
+    <div class="top-bar">
+        <div class="container top-bar-container">
+            <div class="top-info">
+                <span><i class="fas fa-phone-alt"></i> +90 (342) 000 00 00</span>
+                <span><i class="fas fa-envelope"></i> info@nlkemlak.com</span>
+            </div>
+            
+            <!-- Sağ Kısım: Dil Seçici ve Sosyal Medya -->
+            <div class="top-bar-right">
+                <div class="language-switch">
+                    <a href="index.html" class="active">TR</a>
+                    <span>|</span>
+                    <a href="en.html">EN</a>
+                </div>
+                <div class="top-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index.html">Nlk<span>Emlak.</span></a>
+            </div>
+
+            <!-- Menü Linkleri -->
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero" class="active">Ana Sayfa</a></li>
+                    <li><a href="#about">Kurumsal</a></li>
+                    <li><a href="#properties">Portföyümüz</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Teklif/İletişim Butonu-->
+            <a href="#contact" class="btn-quote">Bize Ulaşın <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </header>
+
+
+    <!--HERO BÖLÜMÜ BAŞLANGICI -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <span class="hero-subtitle">Premium Gayrimenkul Deneyimi</span>
+            <h1>Hayalinizdeki Evi <br> Birlikte <span>Bulalım.</span></h1>
+            <p>Nlk Emlak ile güvenilir, şeffaf ve profesyonel gayrimenkul danışmanlığı. İhtiyacınıza ve bütçenize en uygun mülkü hemen keşfedin.</p>
+            
+            <!-- İkili Premium Butonlar -->
+            <div class="hero-buttons">
+                <a href="#properties" class="btn-hero-primary">İlanları İncele</a>
+                <a href="#about" class="btn-hero-secondary">Hakkımızda</a>
+            </div>
+        </div>
+
+        <!--Kayan Arama Kutusu (Overlapping Element) -->
+        <div class="hero-search-box">
+            <form class="search-form">
+                <div class="input-group">
+                    <label>Konum</label>
+                    <select>
+                        <option>Şehir Seçin</option>
+                        <option>Ankara</option>
+                        <option>Gaziantep</option>
+                        <option>İstanbul</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Mülk Tipi</label>
+                    <select>
+                        <option>Tüm Tipler</option>
+                        <option>Lüks Daire</option>
+                        <option>Müstakil Villa</option>
+                        <option>Ticari</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Durum</label>
+                    <select>
+                        <option>Satılık</option>
+                        <option>Kiralık</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-search"><i class="fas fa-search"></i> Ara</button>
+            </form>
+        </div>
+    </section>
+    <!-- HERO BÖLÜMÜ BİTİŞİ -->
+
+    <!-- HAKKIMIZDA BÖLÜMÜ BAŞLANGICI -->
+    <section id="about" class="about-section">
+        <div class="container about-container">
+            <!-- Sol Kısım: Yazılar -->
+            <div class="about-content">
+                <span class="section-subtitle-gold">Kurumsal</span>
+                <h2 class="section-title">Güvenilir Gayrimenkul <span>Danışmanınız.</span></h2>
+                <p>Yılların verdiği tecrübe ile gayrimenkul sektöründe şeffaf, güvenilir ve müşteri odaklı hizmet sunuyoruz. Ev alım, satım ve kiralama süreçlerinizde profesyonel ekibimizle her adımda yanınızdayız.</p>
+                
+                <ul class="about-features">
+                    <li><i class="fas fa-check"></i> Profesyonel ve Uzman Kadro</li>
+                    <li><i class="fas fa-check"></i> Geniş ve Güncel Portföy</li>
+                    <li><i class="fas fa-check"></i> Şeffaf Süreç Yönetimi</li>
+                </ul>
+                
+                <!-- Premium Çizgili Buton -->
+                <a href="#contact" class="btn-outline">Daha Fazla Bilgi</a>
+            </div>
+            
+            <!-- Sağ Kısım: Görsel ve Yüzen Rozet -->
+            <div class="about-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kurumsal Emlak Ofisi">
+                <!-- Yüzen Tecrübe Rozeti -->
+                <div class="experience-badge">
+                    <span class="years">15+</span>
+                    <span class="text">Yıllık<br>Tecrübe</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- HAKKIMIZDA BÖLÜMÜ BİTİŞİ -->
+
+    <!-- İLANLAR BÖLÜMÜ BAŞLANGICI -->
+    <section id="properties" class="properties-section">
+        <div class="container">
+            <!-- Bölüm Başlığı -->
+            <div class="section-header text-center">
+                <span class="section-subtitle-gold">Portföyümüz</span>
+                <h2 class="section-title">Öne Çıkan <span>İlanlar</span></h2>
+            </div>
+
+            <!-- İlan Kartları Izgarası -->
+            <div class="property-grid">
+                
+                <!-- 1. İlan Kartı -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lüks Villa">
+                        <div class="property-badge">Satılık</div>
+                    </div>
+                    <div class="property-content">
+                        <h4 class="property-price">₺8.500.000</h4>
+                        <h3 class="property-title">Deniz Manzaralı Lüks Villa</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Çankaya, Ankara</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 4+1</span>
+                            <span><i class="fas fa-bath"></i> 3 Banyo</span>
+                            <span><i class="fas fa-ruler-combined"></i> 250 m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. İlan Kartı -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Daire">
+                        <div class="property-badge kiralik">Kiralık</div>
+                    </div>
+                    <div class="property-content">
+                        <h4 class="property-price">₺25.000 <small>/ ay</small></h4>
+                        <h3 class="property-title">Merkezi Konumda Modern Daire</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Şehitkamil, Gaziantep</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 3+1</span>
+                            <span><i class="fas fa-bath"></i> 2 Banyo</span>
+                            <span><i class="fas fa-ruler-combined"></i> 145 m²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. İlan Kartı -->
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Müstakil Ev">
+                        <div class="property-badge">Satılık</div>
+                    </div>
+                    <div class="property-content">
+                        <h4 class="property-price">₺5.200.000</h4>
+                        <h3 class="property-title">Doğa İçinde Müstakil Ev</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> Gölbaşı, Ankara</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> 3+1</span>
+                            <span><i class="fas fa-bath"></i> 1 Banyo</span>
+                            <span><i class="fas fa-ruler-combined"></i> 180 m²</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- İLANLAR BÖLÜMÜ BİTİŞİ -->
+    
+    <!-- FOOTER BÖLÜMÜ BAŞLANGICI -->
+    <footer id="contact" class="footer">
+        <div class="container footer-container">
+            
+            <!-- 1. Kolon: Firma Bilgisi -->
+            <div class="footer-col">
+                <div class="footer-logo">Nlk<span>Emlak.</span></div>
+                <p>Lüks ve konforu bir araya getiren prestijli mülklerle yaşam standartlarınızı yükseltiyoruz. Güvenilir yatırımın tek adresi.</p>
+                
+                <!-- Premium Sosyal Medya İkonları -->
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- 2. Kolon: Hızlı Bağlantılar -->
+            <div class="footer-col">
+                <h4>Kurumsal</h4>
+                <ul>
+                    <li><a href="#hero">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#properties">Portföyümüz</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </div>
+
+            <!-- 3. Kolon: İletişim Bilgileri -->
+            <div class="footer-col">
+                <h4>İletişim</h4>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Gaziantep Teknopark<br>Şehitkamil, Gaziantep</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+90 (342) 000 00 00</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@nlkemlak.com</span>
+                    </li>
+                </ul>
+            </div>
+            
+        </div>
+
+        <!-- Alt Telif Hakkı ve Sözleşmeler -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>&copy; 2026 Nlk Premium Emlak. Tüm Hakları Saklıdır.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Aydınlatma Metni</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER BÖLÜMÜ BİTİŞİ -->
+
+</body>
+</html>

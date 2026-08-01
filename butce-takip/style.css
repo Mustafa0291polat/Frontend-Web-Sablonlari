@@ -1,0 +1,537 @@
+/* ==========================================================================
+   1. TASARIM SİSTEMİ VE DEĞİŞKENLER (CSS Custom Properties)
+   ========================================================================== */
+:root {
+    /* Renk Paleti: Uygulamanın genelinde kullanılacak renk belirteçleri */
+    --bg-app: #f8f9fa;           /* Genel sayfa arka planı (hafif gri/krem) */
+    --surface: #ffffff;          /* Kartların arka planı (saf beyaz) */
+    --text-primary: #212529;     /* Birincil metinler (koyu gri/siyah) */
+    --text-secondary: #6c757d;   /* İkincil açıklamalar (soluk gri) */
+    
+    /* Vurgu ve Durum Renkleri */
+    --primary: #4f46e5;          /* Logo ve genel marka rengi (İndigo Mavisi) */
+    --income-color: #10b981;     /* Gelirleri temsil eden zümrüt yeşili */
+    --expense-color: #ef4444;    /* Giderleri temsil eden kırmızı/bordo */
+    --neutral-color: #3b82f6;    /* Nötr durum/bakiye rengi (Açık Mavi) */
+    
+    /* Kartların altındaki çizgiler için pastel arka plan renkleri */
+    --indicator-blue: rgba(59, 130, 246, 0.2);
+    --indicator-green: rgba(16, 185, 129, 0.2);
+    --indicator-red: rgba(239, 68, 68, 0.2);
+
+    /* Tasarım Standartları */
+    --border-radius: 12px;       /* Yumuşak köşeler için standart yuvarlama derecesi */
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.04); /* Yumuşak gölge efekti */
+    --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.08); /* Kartların üzerine gelince aktif olan gölge */
+    --transition: all 0.3s ease; /* Hover ve animasyon geçiş hızı */
+}
+
+/* ==========================================================================
+   2. TEMEL TARAYICI SIFIRLAMALARI VE YAZI TİPİ AYARLARI
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* padding değerlerinin kutu boyutunu bozmasını engeller */
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Sayfayı ortalayan ve maksimum genişliğini sınırlandıran ana kapsayıcı */
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. HEADER (ÜST BİLGİ) TASARIMI
+   ========================================================================== */
+.app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem; /* İkon ile yazı arasındaki boşluk */
+    margin-bottom: 0.25rem;
+}
+
+.wallet-icon {
+    font-size: 2rem;
+    color: var(--primary); /* İndigo mavisi */
+}
+
+.logo h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   4. ÖZET BİLGİ KARTLARI (SUMMARY CARDS)
+   ========================================================================== */
+/* CSS Grid kullanarak 3 kartı yan yana dizer. Ekran küçüldüğünde otomatik alt alta geçer */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: var(--surface);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden; /* Alt çizgilerin (indicator) kartın dışına taşmasını engeller */
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Hafifçe yukarı kayma efekti */
+    box-shadow: var(--shadow-medium);
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.card h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* Kartın sağ üstündeki durum ikonları */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header i {
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+}
+
+.icon-income {
+    color: var(--income-color);
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.icon-expense {
+    color: var(--expense-color);
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Kartların altına çekilen dekoratif ve bilgilendirici renkli çizgiler */
+.card-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+.bg-blue { background-color: var(--neutral-color); }
+.bg-green { background-color: var(--income-color); }
+.bg-red { background-color: var(--expense-color); }
+
+/* ==========================================================================
+   5. ANA İÇERİK PLANI VE KUTULAR (MAIN LAYOUT)
+   ========================================================================== */
+/* Sol ve sağ sütunların yerleşimi (Grid yapısı) */
+.main-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Sol sütun biraz daha geniş */
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* İçerik kutularının genel şablonu (Form, Grafik ve Geçmiş kutuları) */
+.content-box {
+    background-color: var(--surface);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 1.5rem;
+}
+
+.content-box h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f1f3f5; /* Başlığın altına ince ayraç çizgi */
+}
+
+/* ==========================================================================
+   6. YENİ İŞLEM EKLEME FORMU BİLEŞENLERİ
+   ========================================================================== */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+/* Miktar ve işlem türünün yan yana durduğu satır yapısı */
+.form-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+/* Form girdileri (input) ve seçim kutuları (select) için ortak stil */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    outline: none;
+    background-color: #fff;
+}
+
+/* Input odaklandığında (focus) mavi çerçeve ve hafif gölge verme */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Kaydet Butonu */
+.btn-submit {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.btn-submit:hover {
+    background-color: #4338ca; /* Butonun rengini biraz koyulaştırır */
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   7. GRAFİK (DONUT CHART) TASARIMI
+   ========================================================================== */
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* SVG çizim alanı kapsayıcısı */
+.svg-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+/* SVG Dairelerinin dönme yönünün yukarıdan başlaması için -90 derece çeviriyoruz */
+#chart-svg {
+    transform: rotate(-90deg);
+}
+
+/* Grafiğin tam ortasına denk gelen bakiye/oran metni */
+.chart-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Tam ortalama */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-percent {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.chart-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+/* Grafik Açıklamaları (Kategori Renk İndikatörleri) */
+.chart-legend {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 sütunlu legend */
+    gap: 0.75rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+/* Kategori rengini belirten yuvarlak nokta */
+.legend-color {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.no-data-msg {
+    grid-column: span 2;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   8. GEÇMİŞ LİSTESİ VE FİLTRELEME (TRANSACTION LIST)
+   ========================================================================== */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.history-filters {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Filtre Butonları */
+.filter-btn {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #dee2e6;
+    background-color: transparent;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    background-color: #f1f3f5;
+}
+
+/* Seçili filtre butonu stili */
+.filter-btn.active {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Dinamik Liste Yapısı */
+.transaction-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto; /* Çok fazla işlem eklendiğinde dikey kaydırma çubuğu çıksın */
+    padding-right: 0.25rem;
+}
+
+/* Her bir işlem satırı kartı */
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    transition: var(--transition);
+    animation: slideIn 0.3s ease-out; /* Yeni eklendiğinde aşağı süzülme animasyonu */
+}
+
+.transaction-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    border-color: #ced4da;
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Kategori İkonunun Tasarımı */
+.category-icon-wrapper {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+/* Gelir ve Gider durumlarına göre dinamik eklenen kategoriler */
+.income-item .category-icon-wrapper {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--income-color);
+}
+
+.expense-item .category-icon-wrapper {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--expense-color);
+}
+
+/* İşlem başlığı ve kategori alt metni */
+.item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.item-cat {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.item-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.item-amount {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.income-item .item-amount {
+    color: var(--income-color);
+}
+
+.expense-item .item-amount {
+    color: var(--expense-color);
+}
+
+/* İşlem Silme Butonu (Çöp Kutusu) */
+.btn-delete {
+    background-color: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 6px;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn-delete:hover {
+    color: var(--expense-color);
+    background-color: rgba(239, 68, 68, 0.08);
+}
+
+/* Boş Durum (No-transactions) Alanı */
+.no-transactions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.no-transactions i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+}
+
+.no-transactions p {
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   9. ANİMASYONLAR VE MOBİL UYUMLULUK (RESPONSIVE)
+   ========================================================================== */
+/* Yeni işlem eklendiğinde soldan süzülerek gelme animasyonu */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mobil Cihazlar İçin Ayarlamalar (Breakpoint: 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+    
+    /* İki sütunlu yapıyı tek sütuna düşürür */
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .summary-cards {
+        grid-template-columns: 1fr; /* Kartlar da alt alta gelir */
+    }
+}

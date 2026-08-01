@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bütçem | Akıllı Finans ve Bütçe Takip</title>
+
+    <!-- 1. FONT TANIMLAMALARI: Modern ve premium görünüm için Google Fonts'tan Inter ve Poppins fontlarını çekiyoruz -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 2. IKON SETI: Cüzdan, oklar, fatura gibi görsel ikonları kullanabilmek için FontAwesome CDN bağlantısı ekliyoruz -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 3. STİL BAĞLANTISI: Sayfa tasarımını yöneteceğimiz harici CSS dosyamız -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Uygulamanın tüm içeriğini saran ana kutu (Responsive tasarımı kolaylaştırmak için) -->
+    <div class="app-container">
+        
+        <!-- ==================== HEADER (ÜST BİLGİ) BÖLÜMÜ ==================== -->
+        <header class="app-header">
+            <div class="logo">
+                <!-- FontAwesome'dan cüzdan ikonu -->
+                <i class="fa-solid fa-wallet wallet-icon"></i>
+                <h1>Bütçem</h1>
+            </div>
+            <p class="subtitle">Finansal durumunuzu kontrol altına alın</p>
+        </header>
+
+        <!-- ==================== ÖZET BİLGİ KARTLARI (GELİR - GİDER - BAKİYE) ==================== -->
+        <!-- Bu alandaki değerler (h2 etiketleri içindekiler) JS tarafında dinamik olarak güncellenecektir -->
+        <section class="summary-cards">
+            
+            <!-- Net Bakiye Kartı: Gelir - Gider sonucunu gösterir -->
+            <div class="card balance-card">
+                <h3>Net Bakiye</h3>
+                <!-- JS'den id seçilerek bakiye buraya yazdırılacak -->
+                <h2 id="balance">₺0.00</h2>
+                <!-- Kartın altına şık bir renkli çizgi çekmek için kullanılan indikatör sınıfı -->
+                <div class="card-indicator bg-blue"></div>
+            </div>
+            
+            <!-- Toplam Gelir Kartı -->
+            <div class="card income-card">
+                <div class="card-header">
+                    <h3>Toplam Gelir</h3>
+                    <!-- Yukarı yönlü yeşil trend oku -->
+                    <i class="fa-solid fa-arrow-trend-up icon-income"></i>
+                </div>
+                <!-- JS'den id seçilerek toplam gelir buraya yazdırılacak -->
+                <h2 id="total-income">₺0.00</h2>
+                <div class="card-indicator bg-green"></div>
+            </div>
+            
+            <!-- Toplam Gider Kartı -->
+            <div class="card expense-card">
+                <div class="card-header">
+                    <h3>Toplam Gider</h3>
+                    <!-- Aşağı yönlü kırmızı trend oku -->
+                    <i class="fa-solid fa-arrow-trend-down icon-expense"></i>
+                </div>
+                <!-- JS'den id seçilerek toplam gider buraya yazdırılacak -->
+                <h2 id="total-expense">₺0.00</h2>
+                <div class="card-indicator bg-red"></div>
+            </div>
+            
+        </section>
+
+        <!-- ==================== ANA İÇERİK ALANI (İKİ SÜTUNLU YAPI) ==================== -->
+        <main class="main-content">
+            
+            <!-- SOL SÜTUN: Veri Giriş Formu ve Grafik Paneli -->
+            <div class="left-column">
+                
+                <!-- 1. YENİ İŞLEM EKLEME FORMU -->
+                <div class="content-box form-box">
+                    <h3>Yeni İşlem Ekle</h3>
+                    <form id="transaction-form">
+                        
+                        <!-- Açıklama Girişi -->
+                        <div class="form-group">
+                            <label for="description">Açıklama</label>
+                            <!-- required: Boş geçilmesini engeller. autocomplete="off": Tarayıcının geçmiş önerilerini kapatır -->
+                            <input type="text" id="description" placeholder="Örn: Market alışverişi, Maaş..." required autocomplete="off">
+                        </div>
+
+                        <!-- Miktar ve İşlem Türü (Yan yana durması için satır düzeninde) -->
+                        <div class="form-group-row">
+                            <!-- Miktar Girişi -->
+                            <div class="form-group">
+                                <label for="amount">Miktar (₺)</label>
+                                <!-- step="0.01": Kuruşlu (ondalık) girişleri destekler. min="0.01": Sıfır veya eksi girilmesini engeller -->
+                                <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required>
+                            </div>
+                            
+                            <!-- İşlem Türü (Gelir mi yoksa Gider mi?) -->
+                            <div class="form-group">
+                                <label for="type">İşlem Türü</label>
+                                <select id="type" required>
+                                    <option value="expense" selected>Gider</option>
+                                    <option value="income">Gelir</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Kategori Seçimi (Grafiksel analizde bu kategorilere göre gruplama yapacağız) -->
+                        <div class="form-group">
+                            <label for="category">Kategori</label>
+                            <select id="category" required>
+                                <option value="Fatura">Fatura</option>
+                                <option value="Gıda">Gıda</option>
+                                <option value="Kira">Kira</option>
+                                <option value="Eğlence">Eğlence / Sosyal</option>
+                                <option value="Ulaşım">Ulaşım</option>
+                                <option value="Maaş">Maaş (Gelir)</option>
+                                <option value="Diğer">Diğer</option>
+                            </select>
+                        </div>
+
+                        <!-- Kaydet Butonu -->
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-solid fa-plus"></i> İşlemi Kaydet
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 2. DİNAMİK GRAFİK BÖLÜMÜ (SVG Donut Chart) -->
+                <div class="content-box chart-box">
+                    <h3>Harcama Dağılımı</h3>
+                    <div class="chart-container">
+                        
+                        <!-- SVG kullanarak dairesel grafik oluşturma -->
+                        <div class="svg-wrapper">
+                            <!-- width/height 180px, koordinat sistemi (viewBox) 180x180 olan SVG alanı -->
+                            <svg width="180" height="180" viewBox="0 0 180 180" id="chart-svg">
+                                <!-- Sabit Arka Plan Çemberi: Henüz veri yokken veya arkada fon oluşturması için gri daire -->
+                                <!-- cx/cy: Merkez noktaları (90,90 tam orta), r: Yarıçap (70px), stroke-width: Çizgi kalınlığı (15px) -->
+                                <circle cx="90" cy="90" r="70" fill="transparent" stroke="#f1f3f5" stroke-width="15" />
+                                <!-- JavaScript, harcama verilerine göre buraya dinamik renkli çember dilimleri (<circle>) ekleyecek -->
+                            </svg>
+                            
+                            <!-- Grafiğin tam ortasında duracak bakiye/yüzde metin alanı -->
+                            <div class="chart-center-text">
+                                <span class="chart-percent" id="chart-total-percent">0%</span>
+                                <span class="chart-label">Gider Oranı</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Grafik Açıklamaları: Hangi rengin hangi kategoriye ait olduğunu listeleyen alan -->
+                        <div class="chart-legend" id="chart-legend">
+                            <!-- Veri yoksa kullanıcıyı bilgilendiren mesaj. İşlem eklendiğinde JS ile kaldırılacak -->
+                            <p class="no-data-msg">Henüz veri yok</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAĞ SÜTUN: Geçmiş İşlem Kayıtları Paneli -->
+            <div class="right-column">
+                <div class="content-box history-box">
+                    
+                    <div class="history-header">
+                        <h3>İşlem Geçmişi</h3>
+                        <!-- Filtreleme Butonları: Gelir/Gider veya tüm işlemleri filtrelememizi sağlar -->
+                        <div class="history-filters">
+                            <!-- data-filter özniteliği, JS tarafında hangi filtrenin seçildiğini anlamamızı sağlar -->
+                            <button class="filter-btn active" data-filter="all">Tümü</button>
+                            <button class="filter-btn" data-filter="income">Gelirler</button>
+                            <button class="filter-btn" data-filter="expense">Giderler</button>
+                        </div>
+                    </div>
+                    
+                    <!-- İşlemlerin Liste Öğesi (li) Olarak Ekleneceği Liste -->
+                    <ul id="transaction-list" class="transaction-list">
+                        <!-- JavaScript dynamic render buraya yeni <li> elemanları ekleyecek -->
+                    </ul>
+                    
+                    <!-- İşlem Bulunmadığında Gösterilecek Boş Durum (Empty State) Bilgilendirmesi -->
+                    <div id="no-transactions" class="no-transactions">
+                        <i class="fa-solid fa-receipt"></i>
+                        <p>Henüz eklenmiş bir işlem bulunmuyor.</p>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Uygulamanın dinamik iş mantığını yönetecek JavaScript dosyası -->
+    <script src="app.js"></script>
+</body>
+</html>

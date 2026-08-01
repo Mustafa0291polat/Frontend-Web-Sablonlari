@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<!-- 
+  ======================================================
+  GRAND ROYAL INVITATION - KRALİYET DÜĞÜN DAVETİYESİ
+  ======================================================
+  Gelişmiş Zarf Açılışı, Canlı Ateş Böcekleri,
+  Fotoğraf Slaytı, Canlı Dilek Duvarı ve Geri Sayım Sayacı
+  Çift: Alara & Melih
+-->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alara & Melih | Kraliyet Düğün Davetiyesi</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montez&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome İkon Seti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Stil Dosyası -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. MÜZİK ÇALAR KONTROLÜ -->
+    <div style="display:none">
+        <audio id="bg-audio" loop muted>
+            <source src="https://archive.org/download/CanonInD_261/CanoninD.mp3" type="audio/mp3">
+        </audio>
+    </div>
+    <div id="audio-control" class="audio_btn" title="Müziği Başlat / Durdur">
+        <i class="fa-solid fa-crown music_icon rotate_music"></i>
+    </div>
+
+    <!-- 2. İNTERAKTİF KRİSTAL KART KUTUSU & İPEK KURDELE AÇILIŞI -->
+    <input type="checkbox" id="invitation-opener" class="opener_checkbox">
+
+    <div class="envelope_screen">
+        <div class="crystal_box_3d">
+            <!-- Sol ve Sağ Kristal Kanatlar -->
+            <div class="crystal_door door_left"></div>
+            <div class="crystal_door door_right"></div>
+            
+            <!-- Yatay ve Dikey İpek Kurdeleler -->
+            <div class="silk_ribbon ribbon_horizontal"></div>
+            <div class="silk_ribbon ribbon_vertical"></div>
+
+            <!-- Ortada Işıldayan Elmas & Kristal Mühür (Sadece Mühür Tıklanabilir) -->
+            <label for="invitation-opener" class="diamond_seal_btn" title="Davetiyeyi Açmak İçin Dokunun">
+                <div class="diamond_seal_core">
+                    <div class="seal_sparkle"></div>
+                    <i class="fa-solid fa-gem seal_gem_icon"></i>
+                    <span class="seal_monogram_text">L & K</span>
+                    <div class="seal_halo"></div>
+                </div>
+            </label>
+
+            <div class="helper_text">Kurdeleyi Çözmek İçin Mühre Dokunun</div>
+        </div>
+    </div>
+
+    <!-- 3. CANLI ATEŞ BÖCEKLERİ VE PARALLAX GÖKYÜZÜ -->
+    <!-- YENİ EKLENEN KISIM: Canlı Kraliyet Arka Plan Animasyonu -->
+        <div class="animated_royal_bg">
+            <!-- 1. Katman: Hareketli Bordo/Siyah Gradyan -->
+            <div class="bg_gradient_layer"></div>
+            
+            <!-- 2. Katman: Yukarı doğru kayan yıldız tozları -->
+            <div class="bg_stars_layer"></div>
+            
+            <!-- 3. Katman: Yavaşça süzülen altın ve gül kurusu ışık küreleri -->
+            <div class="bg_glow orb_top_left"></div>
+            <div class="bg_glow orb_bottom_right"></div>
+        </div>
+
+        <!-- Yumuşak Renk Geçişli Canlı Hareketli Aura Küreleri -->
+        <div class="gradient_aura_layer">
+            <div class="aura_orb orb_1"></div>
+            <div class="aura_orb orb_2"></div>
+            <div class="aura_orb orb_3"></div>
+        </div>
+
+        <canvas id="fireflies-canvas"></canvas>
+
+        <main class="main_app">
+            <!-- BÖLÜM 1: HERO GİRİŞ -->
+            <section class="hero_section">
+                <div class="hero_monogram_badge">L & K</div>
+                <p class="hero_subtitle">DÜĞÜN DAVETİYESİ</p>
+                <h1 class="hero_title">Leyla & Kerem</h1>
+
+                <div class="glass_card reveal_zoom">
+                    <p class="hero_invitation_text">
+                        "Doğanın kalbinde, aşıkların gökyüzü altında hayatlarımızı birleştireceğimiz bu masalsı günde siz değerli sevdiklerimizi yanımızda görmekten onur duyacağız."
+                    </p>
+                    <div class="divider_ornament">✦ ❀ ✦</div>
+                    <p style="font-size:0.85rem; letter-spacing:4px; color:var(--burgundy-accent); font-weight:700;">
+                        12 EYLÜL 2026 • İSTANBUL
+                    </p>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 2: CANLI GERİ SAYIM SAYACI -->
+            <section class="section_padding">
+                <div class="glass_card reveal_flip">
+                    <h2 class="section_title">Büyük Geceye Kalan Süre</h2>
+                    <p class="section_sub">Sonsuzluğa adım atacağımız an yaklaşıyor</p>
+
+                    <div class="countdown_box">
+                        <div class="timer_unit">
+                            <span class="timer_num" id="days">00</span>
+                            <span class="timer_label">GÜN</span>
+                        </div>
+                        <div class="timer_unit">
+                            <span class="timer_num" id="hours">00</span>
+                            <span class="timer_label">SAAT</span>
+                        </div>
+                        <div class="timer_unit">
+                            <span class="timer_num" id="minutes">00</span>
+                            <span class="timer_label">DAKİKA</span>
+                        </div>
+                        <div class="timer_unit">
+                            <span class="timer_num" id="seconds">00</span>
+                            <span class="timer_label">SANİYE</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 3: ÇİFTİN HİKAYESİ FOTOĞRAF SLAYTI -->
+            <section class="section_padding">
+                <h2 class="section_title reveal">Hikayemizden Kareler</h2>
+                <p class="section_sub reveal">Unutulmaz anlarımızdan küçük bir yolculuk</p>
+
+                <div class="story_slider_container reveal_zoom">
+                    <div class="story_track" id="story-track">
+                        <div class="story_slide">
+                            <img src="images/couple_sunset.jpg" alt="Aşk Hikayesi 1 - Gün Batımı Portresi" class="story_img">
+                            <div class="story_caption">Gün batımında sahil kenarındaki büyülü anımız...</div>
+                        </div>
+                        <div class="story_slide">
+                            <img src="images/ceremony.jpg" alt="Nikah Merasimi Altarı" class="story_img">
+                            <div class="story_caption">Gün batımında güller altında nikah kürsümüz...</div>
+                        </div>
+                        <div class="story_slide">
+                            <img src="images/dance.jpg" alt="İlk Dans" class="story_img">
+                            <div class="story_caption">Büyülü ışıklar altında ilk dansımız...</div>
+                        </div>
+                        <div class="story_slide">
+                            <img src="images/cake.jpg" alt="Düğün Pastası" class="story_img">
+                            <div class="story_caption">5 katlı özel tasarım düğün pastamız...</div>
+                        </div>
+                        <div class="story_slide">
+                            <img src="images/venue.jpg" alt="Saray Balo Salonu" class="story_img">
+                            <div class="story_caption">Botanık Balo Salonu & Gala Yemeği masaları...</div>
+                        </div>
+                        <div class="story_slide">
+                            <img src="images/hero_bg.jpg" alt="Kutlama Bahçesi" class="story_img">
+                            <div class="story_caption">Işıklar altında unutulmaz kutlama gecesi...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 4: MEKAN VE GECE AKIŞI -->
+            <section class="section_padding">
+                <div class="card_overlap_wrapper">
+                    
+                    <div class="glass_card detail_card_box card_front_venue reveal">
+                        <i class="fa-solid fa-chess-king card_icon"></i>
+                        <h3 class="card_title">Düğün Mekanı</h3>
+                        <p class="card_desc">
+                            <strong>Secret Garden Palace</strong><br>
+                            Koru Mah. Erguvan Yolu Cad. No: 18, Sarıyer / İstanbul
+                        </p>
+                        <a href="https://maps.google.com" target="_blank" class="btn_gold_outline">
+                            <i class="fa-solid fa-map-location-dot"></i> Haritada Yol Tarifi Al
+                        </a>
+                    </div>
+
+                    <div class="glass_card detail_card_box card_back_schedule reveal_from_behind">
+                        <i class="fa-solid fa-glass-cheers card_icon"></i>
+                        <h3 class="card_title">Program Akışı</h3>
+                        <p class="card_desc">
+                            <strong>18:30</strong> — Karşılama Kokteyli & Müzik<br>
+                            <strong>19:30</strong> — Nikah Merasimi<br>
+                            <strong>20:30</strong> — Gala Yemeği<br>
+                            <strong>22:30</strong> — Canlı Orkestra & After Party
+                        </p>
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Leyla+%26+Kerem+D%C3%BC%C4%9F%C3%BCn+Merasimi&dates=20260912T153000Z/20260912T210000Z&details=Leyla+%26+Kerem+D%C3%BC%C4%9F%C3%BCn%C3%BCne+davetlisiniz!&location=Secret+Garden+Palace,+Sar%C4%B1yer/Stanbul" target="_blank" class="btn_gold_outline" title="Düğün Gününü Takvime Ekle">
+                            <i class="fa-solid fa-calendar-plus"></i> Takvime Ekle (.ics)
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- BÖLÜM 4.5: DÜĞÜN DETAY GALERİSİ KARTLARI -->
+            <section class="section_padding">
+                <h2 class="section_title reveal">Düğün Detay Galerisi</h2>
+                <p class="section_sub reveal">Saray atmosferimizden özenle kurgulanmış kareler</p>
+
+                <div class="gallery_stacked_layout" style="max-width:550px; width:100%; display:flex; flex-direction:column; gap:25px;">
+                    <div class="glass_card reveal_left" style="padding:20px; border-radius:24px; text-align:center;">
+                        <img src="images/ceremony.jpg" alt="Nikah Merasimi Altarı" style="width:100%; height:300px; object-fit:cover; border-radius:16px;">
+                        <p style="margin-top:14px; font-family:var(--font-serif); font-size:1.2rem; color:#03045e; font-weight:700;">Gül İşlemeli Nikah Kürsümüz</p>
+                    </div>
+
+                    <div class="glass_card reveal_right" style="padding:20px; border-radius:24px; text-align:center;">
+                        <img src="images/dance.jpg" alt="İlk Dans" style="width:100%; height:300px; object-fit:cover; border-radius:16px;">
+                        <p style="margin-top:14px; font-family:var(--font-serif); font-size:1.2rem; color:#03045e; font-weight:700;">Büyülü Işıklar Altında İlk Dansımız</p>
+                    </div>
+
+                    <div class="glass_card reveal_left" style="padding:20px; border-radius:24px; text-align:center;">
+                        <img src="images/cake.jpg" alt="5 Katlı Düğün Pastası" style="width:100%; height:300px; object-fit:cover; border-radius:16px;">
+                        <p style="margin-top:14px; font-family:var(--font-serif); font-size:1.2rem; color:#03045e; font-weight:700;">Özel Tasarım 5 Katlı Düğün Pastamız</p>
+                    </div>
+
+                    <div class="glass_card reveal_right" style="padding:20px; border-radius:24px; text-align:center;">
+                        <img src="images/venue.jpg" alt="Balo Salonu Masaları" style="width:100%; height:300px; object-fit:cover; border-radius:16px;">
+                        <p style="margin-top:14px; font-family:var(--font-serif); font-size:1.2rem; color:#03045e; font-weight:700;">Botanık Balo Salonu Masaları</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 5: İNTERAKTİF DİLEK & ANIL DUVARI (LIVE GUESTBOOK) -->
+            <section class="section_padding">
+                <div class="glass_card reveal_zoom" style="max-width:600px;">
+                    <h2 class="section_title" style="font-size:2rem;"><i class="fa-solid fa-pen-nib"></i> Anı & Dilek Duvarı</h2>
+                    <p class="section_sub">Çiftimiz için dileklerinizi yazın, anında duvara eklensin</p>
+
+                    <form class="wish_form" id="wish-form">
+                        <input type="text" class="form_input" id="wish-author" required placeholder="Adınız Soyadınız">
+                        <textarea class="form_textarea" id="wish-text" rows="3" required placeholder="İletmek istediğiniz tatlı mesajınız..."></textarea>
+                        <button type="submit" class="btn_gold_filled">Dileğimi Gönder <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+
+                    <div class="wishes_feed" id="wishes-feed">
+                        <div class="wish_bubble">
+                            <div class="wish_author">Selin & Tolga</div>
+                            <div class="wish_text">Bir ömür boyu mutluluklar dileriz! Işığınız hiç sönmesin. ✨❀</div>
+                        </div>
+                        <div class="wish_author_box wish_bubble">
+                            <div class="wish_author">Ahmet Yılmaz</div>
+                            <div class="wish_text">Bu muhteşem gecede yanınızda olmak için sabırsızlanıyorum!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 6: RSVP KATILIM BİLDİRİMİ -->
+            <section class="section_padding">
+                <div class="glass_card reveal_flip" style="max-width:480px;">
+                    <h2 class="section_title" style="font-size:2rem;">Katılım Durumu</h2>
+                    <p class="section_sub">Lütfen katılım durumunuzu en geç 1 Eylül tarihine kadar bize bildirin.</p>
+                    <button class="btn_gold_filled" id="open-rsvp-btn" style="padding:16px 40px;">RSVP Katılımı Bildir</button>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 7: KAPANIS -->
+            <section class="footer_section">
+                <div class="footer_portrait reveal_zoom">
+                    <img src="images/couple.jpg" alt="Leyla & Kerem" class="footer_portrait_img">
+                </div>
+                <h2 class="hero_title reveal" style="font-size:3.5rem; margin-bottom:15px;">Leyla & Kerem</h2>
+                <p style="font-size:0.85rem; letter-spacing:4px; color:var(--burgundy-accent); font-weight:700;">
+                    BU MASALDA GÖRÜŞMEK ÜZERE
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <!-- RSVP MODAL POPUP -->
+    <div class="modal_overlay" id="modal-overlay">
+        <div class="modal_box">
+            <button class="modal_close_btn" id="close-rsvp-btn"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="section_title" style="font-size:1.8rem;">RSVP Bildirimi</h3>
+            <p class="section_sub" style="margin-bottom:20px;">Lütfen katılım bilgilerinizi doldurun</p>
+
+            <form id="rsvp-form" style="display:flex; flex-direction:column; gap:16px; text-align:left;" onsubmit="event.preventDefault(); triggerFireworks(); alert('Katılım durumunuz kaydedildi! Teşekkür ederiz.'); document.getElementById('modal-overlay').classList.remove('active');">
+                <div>
+                    <label style="font-size:0.85rem; color:var(--gold-primary); display:block; margin-bottom:5px;">Adınız Soyadınız</label>
+                    <input type="text" class="form_input" required placeholder="Ad Soyad">
+                </div>
+                <div>
+                    <label style="font-size:0.85rem; color:var(--gold-primary); display:block; margin-bottom:5px;">Katılım Durumu</label>
+                    <select class="form_input" style="cursor:pointer;" required>
+                        <option value="yes">Evet, Seve Seve Katılıyorum ✦</option>
+                        <option value="no">Maalesef Katılamıyorum</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn_gold_filled" style="margin-top:10px;">Kaydet & Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PROGRAM KODLARI -->
+    <script>
+        // 1. ATEŞ BÖCEKLERİ & ALTIN IŞIK TANECİKLERİ CANVAS
+        function initFireflies() {
+            const canvas = document.getElementById('fireflies-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const flies = [];
+            for (let i = 0; i < 90; i++) {
+                flies.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 3.5 + 1.5,
+                    angle: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.9 + 0.3,
+                    alpha: Math.random() * 0.8 + 0.2,
+                    pulse: Math.random() * 0.02 + 0.005
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                flies.forEach(f => {
+                    f.angle += (Math.random() - 0.5) * 0.1;
+                    f.x += Math.cos(f.angle) * f.speed;
+                    f.y += Math.sin(f.angle) * f.speed;
+
+                    if (f.x < 0) f.x = canvas.width;
+                    if (f.x > canvas.width) f.x = 0;
+                    if (f.y < 0) f.y = canvas.height;
+                    if (f.y > canvas.height) f.y = 0;
+
+                    f.alpha += f.pulse;
+                    if (f.alpha > 1 || f.alpha < 0.2) f.pulse = -f.pulse;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(243, 216, 224, ${f.alpha})`;
+                    ctx.shadowBlur = 18;
+                    ctx.shadowColor = '#e8a5b8';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // 2. GERİ SAYIM SAYACI (COUNTDOWN)
+        function initCountdown() {
+            // Düğün Tarihi ve Saati (12 Eylül 2026 - 18:30)
+            const targetDate = new Date('September 12, 2026 18:30:00').getTime();
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('days').innerText = "00";
+                    document.getElementById('hours').innerText = "00";
+                    document.getElementById('minutes').innerText = "00";
+                    document.getElementById('seconds').innerText = "00";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            }
+            update();
+            setInterval(update, 1000);
+        }
+
+        // 3. FOTOĞRAF SLİDERI
+        function initSlider() {
+            const track = document.getElementById('story-track');
+            const slides = document.querySelectorAll('.story_slide');
+            if (!track || slides.length === 0) return;
+            let index = 0;
+
+            function goToSlide(i) {
+                index = (i + slides.length) % slides.length;
+                track.style.transform = `translateX(-${index * 100}%)`;
+            }
+
+            let interval = setInterval(() => goToSlide(index + 1), 5000);
+
+            // Dokunma ve kaydırma desteği (Touch & Drag)
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+
+            const container = track.parentElement;
+            container.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+                clearInterval(interval);
+            }, { passive: true });
+
+            container.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                currentX = e.touches[0].clientX;
+            }, { passive: true });
+
+            container.addEventListener('touchend', () => {
+                if (!isDragging) return;
+                isDragging = false;
+                const diffX = startX - currentX;
+                if (Math.abs(diffX) > 40) {
+                    if (diffX > 0) goToSlide(index + 1);
+                    else goToSlide(index - 1);
+                }
+                interval = setInterval(() => goToSlide(index + 1), 5000);
+            });
+        }
+
+        // 4. DETAY GALERİSİ SLİDERI
+        function initGallerySlider() {
+            const track = document.getElementById('gallery-track');
+            const slides = document.querySelectorAll('.gallery_slide_card');
+            if (!track || slides.length === 0) return;
+            let index = 0;
+
+            function goToSlide(i) {
+                index = (i + slides.length) % slides.length;
+                track.style.transform = `translateX(-${index * 100}%)`;
+            }
+
+            setInterval(() => goToSlide(index + 1), 6000);
+        }
+
+        // 5. SCROLL REVEAL (Ekrana Giren Kartları Görünür Yapma)
+        function initScrollReveal() {
+            const revealElements = document.querySelectorAll('.reveal, .reveal_left, .reveal_right, .reveal_zoom, .reveal_flip, .reveal_from_behind');
+            
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('active'));
+            }
+        }
+
+        // 6. DİLEK & ANI DUVARI (GUESTBOOK)
+        function initGuestbook() {
+            const form = document.getElementById('wish-form');
+            const authorInput = document.getElementById('wish-author');
+            const textInput = document.getElementById('wish-text');
+            const feed = document.getElementById('wishes-feed');
+
+            if (!form || !feed) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const author = authorInput.value.trim();
+                const text = textInput.value.trim();
+                if (!author || !text) return;
+
+                const wishBubble = document.createElement('div');
+                wishBubble.className = 'wish_bubble';
+                wishBubble.style.opacity = '0';
+                wishBubble.style.transform = 'translateY(15px)';
+                wishBubble.style.transition = 'all 0.4s ease';
+
+                wishBubble.innerHTML = `
+                    <div class="wish_author">${escapeHtml(author)}</div>
+                    <div class="wish_text">${escapeHtml(text)}</div>
+                `;
+
+                feed.insertBefore(wishBubble, feed.firstChild);
+                
+                requestAnimationFrame(() => {
+                    wishBubble.style.opacity = '1';
+                    wishBubble.style.transform = 'translateY(0)';
+                });
+
+                authorInput.value = '';
+                textInput.value = '';
+            });
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // 7. MÜZİK ÇALAR KONTROLÜ
+        function initAudioControl() {
+            const audioBtn = document.getElementById('audio-control');
+            const audio = document.getElementById('bg-audio');
+            const opener = document.getElementById('invitation-opener');
+
+            if (!audioBtn || !audio) return;
+
+            audioBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.muted = false;
+                    audio.play().then(() => {
+                        audioBtn.classList.add('audio_playing');
+                    }).catch(e => console.log('Müzik çalma hatası:', e));
+                } else {
+                    audio.pause();
+                    audioBtn.classList.remove('audio_playing');
+                }
+            });
+
+            if (opener) {
+                opener.addEventListener('change', () => {
+                    if (opener.checked) {
+                        audio.muted = false;
+                        audio.play().then(() => {
+                            audioBtn.classList.add('audio_playing');
+                        }).catch(e => console.log('Otomatik müzik başlatma kısıtlaması:', e));
+
+                        // Zarf açıldığında scroll reveal animasyonlarını tetikle
+                        setTimeout(() => {
+                            window.dispatchEvent(new Event('scroll'));
+                        }, 500);
+                    }
+                });
+            }
+        }
+
+        // 8. RSVP MODAL KONTROLÜ
+        function initRSVP() {
+            const openBtn = document.getElementById('open-rsvp-btn');
+            const closeBtn = document.getElementById('close-rsvp-btn');
+            const overlay = document.getElementById('modal-overlay');
+
+            if (openBtn && overlay) {
+                openBtn.addEventListener('click', () => overlay.classList.add('active'));
+            }
+
+            if (closeBtn && overlay) {
+                closeBtn.addEventListener('click', () => overlay.classList.remove('active'));
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) overlay.classList.remove('active');
+                });
+            }
+        }
+
+        // 9. KUTLAMA FİŞEK/IŞIK EFEKTİ (FIREWORKS / SPARKLES)
+        function triggerFireworks() {
+            const container = document.createElement('div');
+            container.style.position = 'fixed';
+            container.style.top = '0';
+            container.style.left = '0';
+            container.style.width = '100vw';
+            container.style.height = '100vh';
+            container.style.pointerEvents = 'none';
+            container.style.zIndex = '999999';
+            document.body.appendChild(container);
+
+            const colors = ['#00b4d8', '#90e0ef', '#03045e', '#0077b6', '#ffffff', '#ffd166'];
+            for (let i = 0; i < 70; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'absolute';
+                p.style.left = '50%';
+                p.style.top = '50%';
+                p.style.width = (Math.random() * 8 + 4) + 'px';
+                p.style.height = p.style.width;
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.borderRadius = '50%';
+                p.style.boxShadow = `0 0 10px ${p.style.backgroundColor}`;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 260 + 100;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                p.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${vx}px), calc(-50% + ${vy}px)) scale(0)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 1000 + 800,
+                    easing: 'cubic-bezier(0,0,0.2,1)'
+                });
+
+                container.appendChild(p);
+            }
+
+            setTimeout(() => container.remove(), 2000);
+        }
+
+        // Başlatıcılar
+        document.addEventListener('DOMContentLoaded', () => {
+            initFireflies();
+            initCountdown();
+            initSlider();
+            initGallerySlider();
+            initScrollReveal();
+            initGuestbook();
+            initAudioControl();
+            initRSVP();
+        });
+    </script>
+</body>
+</html>
